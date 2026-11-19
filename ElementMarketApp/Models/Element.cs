@@ -9,6 +9,8 @@ namespace ElementMarketApp.Models
         public int AtomicNum { get; set; }
         public string Symbol { get; set; }
         public string ElementName { get; set; }
-        public double Mass { get; set; }
+        public decimal Mass { get; set; }
+        public decimal MinPrice { get; set; }
+        public decimal MaxPrice { get; set; }
     }
 }
