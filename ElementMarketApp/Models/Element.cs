@@ -6,12 +6,12 @@ namespace ElementMarketApp.Models
 {
     public class Element
     {
-        public int AtomicNum { get; set; }
-        public string Symbol { get; set; }
-        public string ElementName { get; set; }
+        public required int AtomicNum { get; set; }
+        public required string Symbol { get; set; }
+        public required string ElementName { get; set; }
         public ICollection<Listing> Listings { get; set; } = new List<Listing>();
-        public decimal Mass { get; set; }
-        public decimal MinPrice { get; set; }
-        public decimal MaxPrice { get; set; }
+        public required decimal Mass { get; set; }
+        public required decimal MinPrice { get; set; }
+        public required decimal MaxPrice { get; set; }
     }
 }

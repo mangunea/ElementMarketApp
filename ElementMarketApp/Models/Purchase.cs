@@ -5,12 +5,12 @@ namespace ElementMarketApp.Models
 {
     public class Purchase
     {
-        public int Id { get; set; }
-        public int UserId { get; set; }
-        public int ElementId { get; set; }
-        public int Quantity { get; set; }
-        public int TotalPrice { get; set; }
-        public DateTime PurchaseDate { get; set; }
+        public required int Id { get; set; }
+        public required int UserId { get; set; }
+        public required int ElementId { get; set; }
+        public required int Quantity { get; set; }
+        public required int TotalPrice { get; set; }
+        public required DateTime PurchaseDate { get; set; }
 
     }
 }

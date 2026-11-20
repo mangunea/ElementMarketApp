@@ -8,8 +8,8 @@ namespace ElementMarketApp.Models
 {
     public class User
     {
-        private int Id { get; set; }
-        private string Name { get; set; }
-        private string Email { get; set; }
+        public int Id { get; set; }
+        public required string Name { get; set; }
+        public required string Email { get; set; }
     }
 }
