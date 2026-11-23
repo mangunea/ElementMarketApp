@@ -1,5 +1,21 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model Listing
 @{
+
+	ViewData["Title"] = "CreateListing";
 }
+
+<h2>Sell an element</h2>
+<form>
+	<div>
+		<label>Atomic Number</label> 
+		<select></select>
+	</div>
+	<div>
+		<label>Price</label>
+	</div>
+	<div>
+		<label>Quantity</label>
+		<input/>
+	</div>
+	<button class="btn btn-primary">List for sale</button>
+</form>
