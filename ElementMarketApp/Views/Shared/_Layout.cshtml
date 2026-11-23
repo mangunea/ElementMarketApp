@@ -10,32 +10,23 @@
     <link rel="stylesheet" href="~/ElementMarketApp.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ElementMarketApp</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">Element Marketplace</a>
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" asp-controller="Market" asp-action="SearchMarket">Buy</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Formula" asp-action="">Formula search</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Listings" asp-action="CreateListing">Sell</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Listings" asp-action="MySelling">My selling</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Purchases" asp-action="PurchaseIndex">My purchases</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Chat" asp-action="ChatInbox">Messages</a></li>
+            </ul>
+        </div>
+    </nav>
+   
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
-    </div>
 
     <footer class="border-top footer text-muted">
         <div class="container">
