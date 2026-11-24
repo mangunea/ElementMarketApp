@@ -4,12 +4,13 @@ Author: Alessandra Mangune
 Purpose of code: define what properities all the users will have
  */
 
+using Microsoft.AspNetCore.Identity;
+
 namespace ElementMarketApp.Models
 {
-    public class User
+    public class User : IdentityUser
     {
-        public int Id { get; set; }
+
         public required string Name { get; set; }
-        public required string Email { get; set; }
     }
 }
