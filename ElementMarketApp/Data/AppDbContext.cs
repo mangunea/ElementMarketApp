@@ -1,4 +1,5 @@
 ﻿using ElementMarketApp.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,8 +11,10 @@ namespace ElementMarketApp.Data
         public DbSet<Element> Elements => Set<Element>();
         public DbSet<Listing> Listings => Set<Listing>();
         public DbSet<Purchase> Purchases => Set<Purchase>();
+        public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
         protected override void OnModelCreating(ModelBuilder mb)
         {
+            mb.Entity<IdentityPasskeyData>().HasNoKey();
             base.OnModelCreating(mb);
             mb.Entity<Element>().HasKey(e => e.AtomicNum);
             mb.Entity<Listing>()

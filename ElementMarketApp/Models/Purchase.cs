@@ -6,7 +6,7 @@ namespace ElementMarketApp.Models
     public class Purchase
     {
         public required int Id { get; set; }
-        public required int UserId { get; set; }
+        public string UserId { get; set; }
         public required int ElementId { get; set; }
         public required int Quantity { get; set; }
         public required int TotalPrice { get; set; }
