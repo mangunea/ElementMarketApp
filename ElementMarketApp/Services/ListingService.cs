@@ -1,10 +1,9 @@
 ﻿using ElementMarketApp.Data;
 using ElementMarketApp.Models;
-using ElementMarketplace.Web.Services;
+using Microsoft.EntityFrameworkCore;
 
 namespace ElementMarketApp.Services
-
-{
+{ 
 
     /// <summary>operations for sellers.</summary>
     public interface IListingService
@@ -16,4 +15,7 @@ namespace ElementMarketApp.Services
         /// <summary>seller removes their listing</summary>
         Task<OperationResult> CancelListingAsync(int listingId, string sellerId);
     }
-}
+
+    
+        }
+    
