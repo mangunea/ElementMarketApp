@@ -1,7 +1,5 @@
 ﻿using ElementMarketApp.Data;
 using ElementMarketApp.Models;
-using ElementMarketplace.Web.Services;
-
 namespace ElementMarketApp.Services
 
 {
