@@ -1,6 +1,7 @@
 ﻿//Writen by Maxime Aubin
 
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ElementMarketApp.Models
 {
@@ -14,11 +15,12 @@ namespace ElementMarketApp.Models
         /// <summary>atomic nymber</summary>
         public int ElementId { get; set; }
         /// <summary>the element sold</summary>
-        public Element Element { get; set; }
+        public Element? Element { get; set; }
         /// <summary>how much they are selling</summary>
         public int AvailableQuantity { get; set; }
         /// <summary>price per one</summary>
-        public int PricePerUnit { get; set; }
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal PricePerUnit { get; set; }
         /// <summary>the date it was created</summary>
         public DateTime ListingDate { get; set; }
         /// <summary>false if sold out</summary>
