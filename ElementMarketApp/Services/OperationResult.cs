@@ -2,7 +2,7 @@
  Author: Alessandra
  Description: result object return instead of thrown exceptions
  */
-namespace ElementMarketplace.Web.Services;
+namespace ElementMarketApp.Services;
 
 /// <summary>outcome of a business operation</summary>
 public class OperationResult
