@@ -1,6 +1,6 @@
 ﻿
 /*
-Author: Alessandra Mangune
+Author: Maxime Aubin
 Purpose of code: define what properities all the users will have
  */
 

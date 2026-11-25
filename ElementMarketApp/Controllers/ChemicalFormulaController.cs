@@ -4,7 +4,7 @@ namespace ElementMarketApp.Controllers
 {
     public class ChemicalFormulaController : Controller
     {
-        public IActionResult Index()
+        public IActionResult ChemicalFormulaIndex()
         {
             return View();
         }

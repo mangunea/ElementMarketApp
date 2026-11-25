@@ -13,6 +13,10 @@ namespace ElementMarketApp.Services
         Task<List<Listing>> GetActiveListingsForSellerAsync(string sellerId);
         /// <summary>seller removes their listing</summary>
         Task<OperationResult> CancelListingAsync(int listingId, string sellerId);
+
     }
+
+    
+   
 }
     

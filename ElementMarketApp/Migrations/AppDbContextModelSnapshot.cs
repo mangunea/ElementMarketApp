@@ -89,6 +89,9 @@ namespace ElementMarketApp.Migrations
                     b.Property<int>("ElementId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("ListingDate")
                         .HasColumnType("TEXT");
 

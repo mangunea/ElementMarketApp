@@ -4,7 +4,7 @@ namespace ElementMarketApp.Controllers
 {
     public class PurchaseController : Controller
     {
-        public IActionResult Index()
+        public IActionResult PurchaseIndex()
         {
             return View();
         }

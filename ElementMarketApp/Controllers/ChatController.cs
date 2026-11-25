@@ -4,7 +4,7 @@ namespace ElementMarketApp.Controllers
 {
     public class ChatController : Controller
     {
-        public IActionResult Index()
+        public IActionResult ChatIndex()
         {
             return View();
         }
