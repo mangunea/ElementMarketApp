@@ -1,4 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿/*
+ Author: Alessandra
+Purpose:
+ */
+
+using System.ComponentModel.DataAnnotations.Schema;
 using ElementMarketApp.Data;
 using ElementMarketApp.Models;
 using Microsoft.EntityFrameworkCore;

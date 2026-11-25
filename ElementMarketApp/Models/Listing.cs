@@ -12,6 +12,8 @@ namespace ElementMarketApp.Models
         /// <summary>idenentity of seller</summary>
         [Required]
         public string SellerId { get; set; } = string.Empty;
+        /// <summary>the seller</summary>
+        public User? Seller { get; set; }
         /// <summary>atomic nymber</summary>
         public int ElementId { get; set; }
         /// <summary>the element sold</summary>

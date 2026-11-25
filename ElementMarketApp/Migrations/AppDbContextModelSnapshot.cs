@@ -95,8 +95,8 @@ namespace ElementMarketApp.Migrations
                     b.Property<DateTime>("ListingDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("PricePerUnit")
-                        .HasColumnType("INTEGER");
+                    b.Property<decimal>("PricePerUnit")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("SellerId")
                         .IsRequired()
@@ -105,6 +105,8 @@ namespace ElementMarketApp.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ElementId");
+
+                    b.HasIndex("SellerId");
 
                     b.ToTable("Listings");
                 });
@@ -115,8 +117,15 @@ namespace ElementMarketApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("BuyerId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("ElementId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("PricePerUnit")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<DateTime>("PurchaseDate")
                         .HasColumnType("TEXT");
@@ -124,14 +133,17 @@ namespace ElementMarketApp.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("TotalPrice")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("UserId")
+                    b.Property<string>("SellerId")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BuyerId");
+
+                    b.HasIndex("ElementId");
+
+                    b.HasIndex("SellerId");
 
                     b.ToTable("Purchases");
                 });
@@ -395,7 +407,42 @@ namespace ElementMarketApp.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ElementMarketApp.Models.User", "Seller")
+                        .WithMany()
+                        .HasForeignKey("SellerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Element");
+
+                    b.Navigation("Seller");
+                });
+
+            modelBuilder.Entity("ElementMarketApp.Models.Purchase", b =>
+                {
+                    b.HasOne("ElementMarketApp.Models.User", "Buyer")
+                        .WithMany()
+                        .HasForeignKey("BuyerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ElementMarketApp.Models.Element", "Element")
+                        .WithMany()
+                        .HasForeignKey("ElementId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ElementMarketApp.Models.User", "Seller")
+                        .WithMany()
+                        .HasForeignKey("SellerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Buyer");
+
+                    b.Navigation("Element");
+
+                    b.Navigation("Seller");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
