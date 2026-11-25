@@ -4,35 +4,26 @@
  */
 namespace ElementMarketplace.Web.Services;
 
-/// <summary>Outcome of a business operation.</summary>
+/// <summary>outcome of a business operation</summary>
 public class OperationResult
 {
-    /// <summary>True when the operation worked.</summary>
+    /// <summary>when operation works</summary>
     public bool Succeeded { get; protected init; }
-
-    /// <summary>Human-readable reason when the operation failed.</summary>
+    /// <summary>reason of failure able to read by person</summary>
     public string? Error { get; protected init; }
-
-    /// <summary>Creates a successful result.</summary>
+    /// <summary>creates a successful result</summary>
     public static OperationResult Success() => new() { Succeeded = true };
-
-    /// <summary>Creates a failed result.</summary>
-    /// <param name="error">Why the operation failed.</param>
+    /// <summary>creates a failed result</summary>
     public static OperationResult Failure(string error) => new() { Error = error };
 }
 
-/// <summary>Outcome of a business operation that also returns a value.</summary>
-/// <typeparam name="T">Type of the returned value.</typeparam>
+/// <summary>outcome of a business operation which returns a value.</summary>
 public class OperationResult<T> : OperationResult
 {
-    /// <summary>The value produced on success.</summary>
+    /// <summary>the value produced on success</summary>
     public T? Value { get; private init; }
-
-    /// <summary>Creates a successful result carrying a value.</summary>
-    /// <param name="value">The value to return.</param>
+    /// <summary>creates a successful result carrying a value</summary>
     public static OperationResult<T> Success(T value) => new() { Succeeded = true, Value = value };
-
-    /// <summary>Creates a failed result.</summary>
-    /// <param name="error">Why the operation failed.</param>
+    /// <summary>creates a failed result</summary>
     public new static OperationResult<T> Failure(string error) => new() { Error = error };
 }
