@@ -1,4 +1,4 @@
-﻿namespace ElementMarketApp.Services
+﻿namespace ElementMarketApp.Services.SearchServices
 {
     public class FormulaSearchService
     {

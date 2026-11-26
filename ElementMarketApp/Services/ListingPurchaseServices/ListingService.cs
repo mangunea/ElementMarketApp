@@ -8,7 +8,7 @@ using ElementMarketApp.Data;
 using ElementMarketApp.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace ElementMarketApp.Services
+namespace ElementMarketApp.Services.ListingServices
 {
     /// <summary>operations for sellers.</summary>
     public interface IListingService

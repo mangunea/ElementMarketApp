@@ -1,6 +1,6 @@
 ﻿using ElementMarketApp.Models;
 
-namespace ElementMarketApp.Services
+namespace ElementMarketApp.Services.ListingServices
 {
     /// <summary>Mminimum and maximum allowed price</summary>
     public readonly record struct PriceRange(decimal Min, decimal Max);

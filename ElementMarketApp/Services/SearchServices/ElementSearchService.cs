@@ -2,7 +2,7 @@
 using ElementMarketApp.Data;
 using Microsoft.EntityFrameworkCore;
 
-namespace ElementMarketApp.Services
+namespace ElementMarketApp.Services.SearchServices
 {
     /// <summary>readonly for buyers</summary>
     public interface IElementSearchService
