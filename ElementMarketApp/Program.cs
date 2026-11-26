@@ -1,3 +1,8 @@
+/*
+ Author: Maxime Aubin
+Purpose: 
+ */
+
 using ElementMarketApp.Data;
 using ElementMarketApp.Models;
 using Microsoft.AspNetCore.Identity;

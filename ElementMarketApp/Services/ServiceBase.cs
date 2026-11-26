@@ -1,4 +1,9 @@
-﻿using ElementMarketApp.Data;
+﻿/*
+ Author: Alessandra Mangune
+Purpose: 
+ */
+
+using ElementMarketApp.Data;
 
 namespace ElementMarketApp.Services
 {

@@ -1,4 +1,9 @@
-﻿using ElementMarketApp.Models;
+﻿/*
+ Author: Alessandra Mangune
+Purpose: 
+ */
+
+using ElementMarketApp.Models;
 using ElementMarketApp.Data;
 using Microsoft.EntityFrameworkCore;
 

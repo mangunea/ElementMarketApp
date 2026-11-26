@@ -1,6 +1,6 @@
 ﻿/*
- Author: Alessandra
- Description: result object return instead of thrown exceptions
+ Author: Alessandra Mangune
+ Purpose: result object return instead of thrown exceptions
  */
 namespace ElementMarketApp.Services;
 

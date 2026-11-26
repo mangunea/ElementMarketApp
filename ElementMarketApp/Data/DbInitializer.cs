@@ -2,6 +2,7 @@
 Author: Alessandra Mangune
 Purpose of code: applies migrations and adds to the element table
 */
+
 using System.Globalization;
 using System.Text.Json;
 using ElementMarketApp.Models;

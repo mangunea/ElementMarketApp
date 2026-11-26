@@ -1,4 +1,9 @@
-﻿using ElementMarketApp.Models;
+﻿/*
+ Author: Alessandra Mangune
+Purpose: 
+ */
+
+using ElementMarketApp.Models;
 
 namespace ElementMarketApp.Services.ListingServices
 {

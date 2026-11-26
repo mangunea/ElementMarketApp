@@ -1,8 +1,13 @@
-﻿using ElementMarketApp.Data;
+﻿/*
+ Author: Alessandra Mangune
+Purpose: 
+ */
+
+using ElementMarketApp.Data;
 using ElementMarketApp.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace ElementMarketApp.Services
+namespace ElementMarketApp.Services.ListingPurchaseServices
 {
     /// <summary>the request to buy froma listing</summary>
     public record PurchaseRequest(int ListingId, int Quantity);

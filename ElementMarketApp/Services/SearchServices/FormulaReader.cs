@@ -3,7 +3,7 @@ Author: Alessandra Mangune
 Description: reads the formula the user inputs
  */
 
-namespace ElementMarketApp.Services
+namespace ElementMarketApp.Services.SearchServices
 {
     /// <summary>reads the chemical forumla</summary>
     public interface IFormulaParser

@@ -1,4 +1,9 @@
-﻿namespace ElementMarketApp.ViewModels
+﻿/*
+ Author: Maxime Aubin
+Purpose: 
+ */
+
+namespace ElementMarketApp.ViewModels
 {
     public class ViewModels
     {

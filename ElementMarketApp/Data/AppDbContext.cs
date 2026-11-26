@@ -1,4 +1,9 @@
-﻿using ElementMarketApp.Models;
+﻿/*
+ Author: Maxime Aubin
+Purpose: 
+ */
+
+using ElementMarketApp.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;

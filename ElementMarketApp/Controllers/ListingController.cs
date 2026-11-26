@@ -1,4 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿/*
+ Author: Alessandra Mangune
+Purpose: 
+ */
+
+using Microsoft.AspNetCore.Mvc;
 using ElementMarketApp.Services;
 using ElementMarketApp.ViewModels;
 using Microsoft.AspNetCore.Authorization;

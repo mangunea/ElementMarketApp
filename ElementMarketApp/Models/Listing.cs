@@ -1,4 +1,7 @@
-﻿//Writen by Maxime Aubin
+﻿/*
+ Author: Maxime Aubin
+Purpose: 
+ */
 
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
