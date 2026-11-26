@@ -5,7 +5,7 @@ Purpose:
 
 namespace ElementMarketApp.ViewModels
 {
-    public class ViewModels
+    public class ListingDetailsViewModel
     {
     }
 }
