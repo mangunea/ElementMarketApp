@@ -1,4 +1,9 @@
-﻿namespace ElementMarketApp.Controllers.Api
+﻿/*
+ Author: Maxime Aubin
+Purpose: 
+ */
+
+namespace ElementMarketApp.Controllers.Api
 {
     public class ChatApiController
     {
