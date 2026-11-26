@@ -5,6 +5,8 @@ Purpose:
 
 using ElementMarketApp.Data;
 using ElementMarketApp.Models;
+using ElementMarketApp.Services.ListingPurchaseServices;
+using ElementMarketApp.Services.ListingServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +24,10 @@ builder.Services.AddIdentity<User,IdentityRole>(options =>
 }).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
 builder.Services.AddControllersWithViews(o =>
     o.Filters.Add(new AuthorizeFilter()));
+
+builder.Services.AddScoped<IPriceRange, PriceRangePolicy>();
+builder.Services.AddScoped<IListingService, ListingService>();
+builder.Services.AddScoped<IPurchaseService, PurchaseService>();
 
 var app = builder.Build();
 

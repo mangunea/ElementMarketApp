@@ -1,0 +1,44 @@
+@*
+    Author: Maxime Aubin
+	Purpose: shows the logged in buyer every purchase they have made
+*@
+@model PurchaseIndexViewModel
+
+@{
+    ViewData["Title"] = "My Purchases";
+}
+
+<h1 class="mb-3">My Purchases</h1>
+
+@if (Model.Purchases.Count == 0)
+{
+    <p class="text-muted">You have not bought anything yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Element</th>
+                <th>Quantity</th>
+                <th>Price per unit</th>
+                <th>Total paid</th>
+                <th>Seller</th>
+                <th>Purchased on</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Purchase purchase in Model.Purchases)
+            {
+                <tr>
+                    <td>@purchase.Element?.Symbol &mdash; @purchase.Element?.ElementName</td>
+                    <td>@purchase.Quantity</td>
+                    <td>$@purchase.PricePerUnit.ToString("0.00")</td>
+                    <td>$@purchase.TotalPrice.ToString("0.00")</td>
+                    <td>@purchase.Seller?.Name</td>
+                    <td>@purchase.PurchaseDate.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
