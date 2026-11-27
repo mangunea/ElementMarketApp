@@ -3,6 +3,7 @@
 Purpose: 
  */
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ElementMarketApp.Data;
 using ElementMarketApp.Models;
@@ -11,12 +12,13 @@ using Microsoft.EntityFrameworkCore;
 namespace ElementMarketApp.Controllers.Api
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/elements")]
     public class ElementApiController(AppDbContext db) : ControllerBase
     {
         private readonly AppDbContext _db = db;
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IEnumerable<Element>>> GetAll()
         {
             return await _db.Elements.ToListAsync();
@@ -24,6 +26,7 @@ namespace ElementMarketApp.Controllers.Api
 
 
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Element>> Get(int id)
         {
             var element = await _db.Elements.FindAsync(id);

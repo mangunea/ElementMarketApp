@@ -58,7 +58,7 @@ namespace ElementMarketApp.Services.ListingServices
                 return OperationResult<Listing>.Failure($"Price for {element.ElementName} must be between {range.Min:0.00} and {range.Max:0.00}.");
             }
 
-            var listing = new Listing { ElementId = atomicNumber, SellerId = sellerId, PricePerUnit = price, AvailableQuantity = quantity };
+            var listing = new Listing { ElementId = atomicNumber, SellerId = sellerId, PricePerUnit = price, AvailableQuantity = quantity, ListingDate = DateTime.UtcNow };
             _context.Listings.Add(listing);
             await _context.SaveChangesAsync();
             return OperationResult<Listing>.Success(listing);
