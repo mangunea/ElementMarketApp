@@ -24,6 +24,7 @@ else
                 <th>Price per unit</th>
                 <th>Total value</th>
                 <th>Listed on</th>
+                <th>Remove</th>
             </tr>
         </thead>
         <tbody>
@@ -35,6 +36,12 @@ else
                     <td>$@listing.PricePerUnit.ToString("0.00")</td>
                     <td>$@((listing.PricePerUnit * listing.AvailableQuantity).ToString("0.00"))</td>
                     <td>@listing.ListingDate.ToString("yyyy-MM-dd")</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" asp-controller="Market" asp-action="MarketDetails" asp-route-id="@listing.Id">View</a>
+                        <form asp-action="Cancel" asp-route-id="@listing.Id" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger">Remove</button>
+                        </form>
+                    </td>
                 </tr>
             }
         </tbody>
