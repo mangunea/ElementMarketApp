@@ -27,7 +27,7 @@ namespace ElementMarketApp.Controllers
         }
 
         /// <summary>shows the formula search page (results load through the Web API)</summary>
-        public IActionResult Index() => View();
+        public IActionResult FormulaIndex() => View();
 
         /// <summary>re-runs the search on the server and buys every chosen listing in one go.</summary>
         [HttpPost, Authorize, ValidateAntiForgeryToken]
@@ -37,7 +37,7 @@ namespace ElementMarketApp.Controllers
             if (!search.IsComplete)
             {
                 TempData["Error"] = search.Error ?? "Not everything for that formula is available anymore.";
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(FormulaIndex));
             }
 
             var requests = search.Lines.SelectMany(l => l.Picks).Select(p => new PurchaseRequest(p.Listing.Id, p.Quantity)).ToList();
@@ -45,11 +45,11 @@ namespace ElementMarketApp.Controllers
             if (!result.Succeeded)
             {
                 TempData["Error"] = result.Error;
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(FormulaIndex));
             }
 
             TempData["Message"] = $"Bought everything needed for {search.Formula}.";
-            return RedirectToAction("Index", "Purchases");
+            return RedirectToAction("PurchaseIndex", "Purchase");
         }
     }
 }

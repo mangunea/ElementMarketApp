@@ -30,13 +30,14 @@ namespace ElementMarketApp.Services.SearchServices
         }
         public Task<List<Element>> GetAllAsync() => _context.Elements.OrderBy(e => e.AtomicNum).ToListAsync();
         public Task<Element?> FindByAtomicNumberAsync(int atomicNumber) => _context.Elements.FirstOrDefaultAsync(e => e.AtomicNum == atomicNumber);
-        public Task<List<Listing>> GetListingsForElementAsync(int atomicNumber)
+        //sort decimals in memory
+        public async Task<List<Listing>> GetListingsForElementAsync(int atomicNumber)
         {
-            return _context.Listings
+            List<Listing> listings = await _context.Listings
                 .Include(l => l.Seller)
                 .Where(l => l.ElementId == atomicNumber && l.IsActive)
-                .OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate)
                 .ToListAsync();
+            return listings.OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate).ToList();
         }
         public Task<Listing?> GetListingAsync(int listingId)
         {
