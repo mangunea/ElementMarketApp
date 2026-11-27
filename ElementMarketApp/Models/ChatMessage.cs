@@ -1,6 +1,8 @@
 ﻿/*
  Author: Alessandra Mangune
+Purpose: 
  */
+
 namespace ElementMarketApp.Models
 {
     public class ChatMessage

@@ -1,4 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿/*
+ Author: Maxime Aubin
+Purpose: 
+ */
+using Microsoft.AspNetCore.Mvc;
 
 namespace ElementMarketApp.Controllers
 {
