@@ -30,7 +30,7 @@ var app = builder.Build();
 //initialize the database
 using (var scope = app.Services.CreateScope())
 {
-    DbInitializer.Initialize(scope.ServiceProvider.GetRequiredService<AppDbContext>());
+    DbInitializer.Initialize(scope.ServiceProvider);
 }
 
 // Configure the HTTP request pipeline.
