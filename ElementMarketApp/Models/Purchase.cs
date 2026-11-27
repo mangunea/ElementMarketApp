@@ -31,6 +31,5 @@ namespace ElementMarketApp.Models
         /// <summary>total price calculated but not stored </summary>
         [NotMapped]
         public decimal TotalPrice => PricePerUnit * Quantity;
-
     }
 }

@@ -1,8 +1,3 @@
-/*
- Author: Maxime Aubin
-Purpose: 
- */
-
 using ElementMarketApp.Data;
 using ElementMarketApp.Models;
 using ElementMarketApp.Services.ListingPurchaseServices;
@@ -55,8 +50,8 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapControllers();
 
 app.Run();
