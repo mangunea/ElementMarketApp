@@ -2,6 +2,16 @@
 	Author: Alessandra Mangune
 	Purpose:
 *@
-
+@model MarketSearchViewModel
 @{
+	ViewData["Title"] = "Buy an element";
 }
+
+<h2>Buy an element</h2>
+<form method="get" asp-action="Search" class="row g-2 mb-3 col-md-6">
+	<div class="col">
+		<input id="atomicNum" name="atomicNum" type="number" min="1" max="118" value="@Model.AtomicNum"
+		class="form-control" placeholder="Atomic number (1-118)"/>
+	</div>
+	<div class="col-auto"><<button class="btn btn-primary">Search</button>/div>
+</form>
