@@ -1,6 +1,6 @@
 ﻿@*
 	Author: Alessandra Mangune
-	Purpose:
+	Purpose: the buy page where the user searches the listing of an elemeny by thte atomic number
 *@
 @model MarketSearchViewModel
 @{
@@ -8,10 +8,49 @@
 }
 
 <h2>Buy an element</h2>
-<form method="get" asp-action="Search" class="row g-2 mb-3 col-md-6">
+<form method="get" asp-action="MarketIndex" class="row g-2 mb-3 col-md-6">
 	<div class="col">
 		<input id="atomicNum" name="atomicNum" type="number" min="1" max="118" value="@Model.AtomicNum"
 		class="form-control" placeholder="Atomic number (1-118)"/>
 	</div>
-	<div class="col-auto"><button class="btn btn-primary">Search></button></div>
+	<div class="col-auto"><button class="btn btn-primary">Search</button></div>
 </form>
+
+<div id="elementpreview" class="text-muted mb-3"></div>
+
+@if (Model.AtomicNum.HasValue && Model.Element == null)
+{
+	<div class="alert alert-warning">No element has atomic number @Model.AtomicNum.</div>
+}
+else if (Model.Element != null)
+{
+	<div class="card mb-3"><div class="card-body">
+			<h4>@Model.Element.Symbol - @Model.Element.ElementName</h4>
+			<div>Atomic #@Model.Element.AtomicNum &middot; Mass @Model.Element.Mass</div>
+		</div></div>
+
+	@if (!Model.Listings.Any())
+	{
+		<p class="text-muted">Nobody is selling this element right now.</p>
+	}
+	else
+	{
+		<table class="table align-middle">
+			<thead><tr><th>Seller</th><th>Price / unit</th><th>Quantity</th><th></th></tr></thead>
+			<tbody>
+				@foreach (var l in Model.Listings)
+				{
+					<tr>
+						<td>@l.Seller?.Name</td>
+						<td>$@l.PricePerUnit.ToString("0.00")</td>
+						<td>@l.AvailableQuantity</td>
+						<td class="text-end"><a class="btn btn-sm btn-success" asp-action="MarketDetails" asp-route-id="@l.Id">Open</a></td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	}
+}
+@section Scripts {
+	<script src=""></script>
+}
