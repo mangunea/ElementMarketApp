@@ -31,10 +31,10 @@ namespace ElementMarketApp.Services.SearchServices
         public async Task<List<Listing>> GetListingsForElementAsync(int atomicNumber)
         {
             List<Listing> listings = await _context.Listings
-                .Include(l => l.Seller)
-                .Where(l => l.ElementId == atomicNumber && l.IsActive)
-                .ToListAsync();
-            return [.. listings.OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate)];
+            .Include(l => l.Seller)
+            .Where(l => l.ElementId == atomicNumber && l.IsActive)
+            .ToListAsync();
+            return listings.OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate).ToList();
         }
         public Task<Listing?> GetListingAsync(int listingId)
         {

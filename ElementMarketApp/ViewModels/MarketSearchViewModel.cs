@@ -15,6 +15,6 @@ namespace ElementMarketApp.ViewModels
         /// <summary>the matching element</summary>
         public Element? Element { get; set; }
         /// <summary>all the active listings for that element</summary>
-        public List<Listing> Listing { get; set; } = [];
+        public List<Listing> Listings { get; set; } = [];
     }
 }
