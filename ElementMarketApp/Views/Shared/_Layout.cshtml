@@ -15,22 +15,47 @@
             <a class="navbar-brand" asp-controller="Home" asp-action="Index">Element Marketplace</a>
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" asp-controller="Market" asp-action="MarketIndex">Buy</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="ChemicalFormula" asp-action="">ChemicalFormulaIndex</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="ChemicalFormula" asp-action="ChemicalFormulaIndex">Formula search</a></li>
                 <li class="nav-item"><a class="nav-link" asp-controller="Listing" asp-action="CreateListing">Sell</a></li>
                 <li class="nav-item"><a class="nav-link" asp-controller="Listing" asp-action="MySelling">My selling</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="Purchase" asp-action="PurchaseIndex">PurchaseIndex</a></li>
+                <li class="nav-item"><a class="nav-link" asp-controller="Purchase" asp-action="PurchaseIndex">My Purchases</a></li>
                 <li class="nav-item"><a class="nav-link" asp-controller="Chat" asp-action="ChatInbox">Messages</a></li>
             </ul>
+            <ul class="navbar-nav">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <li class="nav-item d-flex align-items-center text-light me-3">@User.Identity.Name</li>
+                    <li class="nav-item">
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            <button class="btn btn-outline-light btn-sm">Log out</button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Log in</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Register</a></li>
+                }
+            </ul>
+
         </div>
     </nav>
    
-        <main role="main" class="pb-3">
+        <main role="main" class="container pb-3">
+            @if (TempData["Message"] != null)
+            {
+                <div class="alert alert-sucess">@TempData["Message"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger">@TempData["Error"]</div>
+            }
             @RenderBody()
         </main>
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - ElementMarketApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - ElementMarketApp
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
