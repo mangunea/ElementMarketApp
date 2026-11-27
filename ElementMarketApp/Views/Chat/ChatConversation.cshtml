@@ -14,7 +14,8 @@
     <a asp-controller="Chat" asp-action="ChatInbox">back to messages</a>
 </p>
 
-<div id="message-list" class="mb-3" style="max-height: 24rem; overflow-y: auto;">
+<div id="message-list" class="mb-3" style="max-height: 24rem; overflow-y: auto;"
+     data-listing-id="@Model.Listing.Id" data-current-user-id="@Model.CurrentUserId">
     @if (Model.Messages.Count == 0)
     {
         <p id="empty-thread" class="text-muted">No messages yet. Start the conversation!</p>
@@ -51,61 +52,5 @@ else
 }
 
 @section Scripts {
-    <script>
-        (function () {
-            var listingId = @Model.Listing.Id;
-            var currentUserId = @Json.Serialize(Model.CurrentUserId);
-            var list = document.getElementById("message-list");
-            var form = document.getElementById("send-message-form");
-            if (!form) return;
-
-            function appendMessage(m) {
-                var empty = document.getElementById("empty-thread");
-                if (empty) empty.remove();
-                var own = m.senderId === currentUserId;
-                var row = document.createElement("div");
-                row.className = "d-flex mb-2 " + (own ? "justify-content-end" : "justify-content-start");
-                var card = document.createElement("div");
-                card.className = "card";
-                card.style.maxWidth = "70%";
-                var body = document.createElement("div");
-                body.className = "card-body py-2";
-                var who = document.createElement("div");
-                who.className = "fw-bold";
-                who.textContent = own ? "You" : (m.senderName || "Unknown");
-                var text = document.createElement("div");
-                text.textContent = m.message;
-                var time = document.createElement("small");
-                time.className = "text-muted";
-                time.textContent = new Date(m.sentAt).toLocaleString();
-                body.appendChild(who);
-                body.appendChild(text);
-                body.appendChild(time);
-                card.appendChild(body);
-                row.appendChild(card);
-                list.appendChild(row);
-                list.scrollTop = list.scrollHeight;
-            }
-
-            form.addEventListener("submit", function (e) {
-                e.preventDefault();
-                var input = document.getElementById("message-input");
-                var text = input.value.trim();
-                if (!text) return;
-                fetch("/api/chat/" + listingId, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ message: text })
-                }).then(function (response) {
-                    if (!response.ok) throw new Error("send failed");
-                    return response.json();
-                }).then(function (sent) {
-                    appendMessage(sent);
-                    input.value = "";
-                }).catch(function () {
-                    alert("Could not send the message.");
-                });
-            });
-        })();
-    </script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
 }
