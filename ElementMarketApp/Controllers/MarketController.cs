@@ -9,13 +9,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ElementMarketApp.Controllers
 {
-    public class MarketController : Controller
+    public class MarketController(IElementSearchService searchService) : Controller
     {
-        private readonly IElementSearchService _searchService;
-        public MarketController(IElementSearchService searchService)
-        {
-            _searchService = searchService;
-        }
+        private readonly IElementSearchService _searchService = searchService;
+
         public async Task<IActionResult> MarketIndex(int? atomicNum)
         {
             var model = new MarketSearchViewModel

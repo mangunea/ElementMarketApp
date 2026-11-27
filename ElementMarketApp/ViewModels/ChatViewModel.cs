@@ -13,7 +13,7 @@ namespace ElementMarketApp.ViewModels
         /// <summary>the listing the conversation is about</summary>
         public Listing Listing { get; set; } = null!;
         /// <summary>the messages on the thread, oldest first</summary>
-        public List<ChatMessage> Messages { get; set; } = new();
+        public List<ChatMessage> Messages { get; set; } = [];
         /// <summary>id of the signed in user, so their own messages can be told apart</summary>
         public string CurrentUserId { get; set; } = string.Empty;
         /// <summary>make sure the user logs in</summary>

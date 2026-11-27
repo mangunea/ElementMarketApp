@@ -9,7 +9,7 @@ namespace ElementMarketApp.Models
         public required int AtomicNum { get; set; }
         public required string Symbol { get; set; }
         public required string ElementName { get; set; }
-        public ICollection<Listing> Listings { get; set; } = new List<Listing>();
+        public ICollection<Listing> Listings { get; set; } = [];
         public required decimal Mass { get; set; }
         public required decimal MinPrice { get; set; }
         public required decimal MaxPrice { get; set; }

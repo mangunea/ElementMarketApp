@@ -1,7 +1,6 @@
 using ElementMarketApp.Data;
 using ElementMarketApp.Models;
 using ElementMarketApp.Services.ListingPurchaseServices;
-using ElementMarketApp.Services.ListingServices;
 using ElementMarketApp.Services.SearchServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Authorization;

@@ -10,9 +10,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ElementMarketApp.Data
 {
-    public class AppDbContext : IdentityDbContext<User>
+    public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<User>(options)
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
         public DbSet<Element> Elements => Set<Element>();
         public DbSet<Listing> Listings => Set<Listing>();
         public DbSet<Purchase> Purchases => Set<Purchase>();

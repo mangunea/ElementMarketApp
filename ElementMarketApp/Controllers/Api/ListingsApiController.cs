@@ -5,7 +5,7 @@ Purpose: REST API for marketplace listings (browse, sell, cancel)
 
 using ElementMarketApp.Data;
 using ElementMarketApp.Models;
-using ElementMarketApp.Services.ListingServices;
+using ElementMarketApp.Services.ListingPurchaseServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -15,18 +15,11 @@ namespace ElementMarketApp.Controllers.Api
 {
     [ApiController]
     [Route("api/listings")]
-    public class ListingsApiController : ControllerBase
+    public class ListingsApiController(AppDbContext db, IListingService listingService, UserManager<User> userManager) : ControllerBase
     {
-        private readonly AppDbContext _db;
-        private readonly IListingService _listingService;
-        private readonly UserManager<User> _userManager;
-
-        public ListingsApiController(AppDbContext db, IListingService listingService, UserManager<User> userManager)
-        {
-            _db = db;
-            _listingService = listingService;
-            _userManager = userManager;
-        }
+        private readonly AppDbContext _db = db;
+        private readonly IListingService _listingService = listingService;
+        private readonly UserManager<User> _userManager = userManager;
 
         /// <summary>GET /api/listings — all active listings, cheapest first. Optional filter: ?elementId=1</summary>
         [HttpGet]

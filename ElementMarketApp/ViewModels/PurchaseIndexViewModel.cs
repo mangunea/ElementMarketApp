@@ -11,6 +11,6 @@ namespace ElementMarketApp.ViewModels
     public class PurchaseIndexViewModel
     {
         /// <summary>the buyer's purchases, newest first</summary>
-        public List<Purchase> Purchases { get; set; } = new();
+        public List<Purchase> Purchases { get; set; } = [];
     }
 }

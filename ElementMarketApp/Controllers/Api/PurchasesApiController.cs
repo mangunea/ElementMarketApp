@@ -14,18 +14,11 @@ namespace ElementMarketApp.Controllers.Api
 {
     [ApiController]
     [Route("api/purchases")]
-    public class PurchasesApiController : ControllerBase
+    public class PurchasesApiController(AppDbContext db, IPurchaseService purchaseService, UserManager<User> userManager) : ControllerBase
     {
-        private readonly AppDbContext _db;
-        private readonly IPurchaseService _purchaseService;
-        private readonly UserManager<User> _userManager;
-
-        public PurchasesApiController(AppDbContext db, IPurchaseService purchaseService, UserManager<User> userManager)
-        {
-            _db = db;
-            _purchaseService = purchaseService;
-            _userManager = userManager;
-        }
+        private readonly AppDbContext _db = db;
+        private readonly IPurchaseService _purchaseService = purchaseService;
+        private readonly UserManager<User> _userManager = userManager;
 
         /// <summary>GET /api/purchases — the signed-in buyer's purchases, newest first.</summary>
         [HttpGet]

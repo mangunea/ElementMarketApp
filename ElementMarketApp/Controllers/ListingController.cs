@@ -5,31 +5,25 @@ Purpose: creates a listing and the currently selling and cancels a listing
 
 using ElementMarketApp.Models;
 using ElementMarketApp.ViewModels;
-using ElementMarketApp.Services.ListingServices;
 using ElementMarketApp.Services.SearchServices;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using ElementMarketApp.Services.ListingPurchaseServices;
 
 namespace ElementMarketApp.Controllers
 {
     /// <summary>Seller-facing pages. Requires login.</summary>
+    /// <remarks>Creates the controller.</remarks>
     [Authorize]
-    public class ListingsController : Controller
+    public class ListingsController(IListingService listingService, IElementSearchService searchService) : Controller
     {
         /// <summary>Sell business logic.</summary>
-        private readonly IListingService _listingService;
+        private readonly IListingService _listingService = listingService;
 
         /// <summary>Element lookup.</summary>
-        private readonly IElementSearchService _searchService;
-
-        /// <summary>Creates the controller.</summary>
-        public ListingsController(IListingService listingService, IElementSearchService searchService)
-        {
-            _listingService = listingService;
-            _searchService = searchService;
-        }
+        private readonly IElementSearchService _searchService = searchService;
 
         /// <summary>Shows the sell form.</summary>
         [HttpGet]
@@ -74,9 +68,9 @@ namespace ElementMarketApp.Controllers
         private async Task<List<SelectListItem>> BuildElementListAsync()
         {
             var elements = await _searchService.GetAllAsync();
-            return elements.Select(e => new SelectListItem(
+            return [.. elements.Select(e => new SelectListItem(
                 $"{e.AtomicNum} - {e.Symbol} - {e.ElementName}",
-                e.AtomicNum.ToString())).ToList();
+                e.AtomicNum.ToString()))];
         }
     }
 }

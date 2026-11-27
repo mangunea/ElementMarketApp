@@ -5,7 +5,7 @@ Purpose:
 
 using ElementMarketApp.Models;
 
-namespace ElementMarketApp.Services.ListingServices
+namespace ElementMarketApp.Services.ListingPurchaseServices
 {
     /// <summary>Mminimum and maximum allowed price</summary>
     public readonly record struct PriceRange(decimal Min, decimal Max);

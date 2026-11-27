@@ -29,6 +29,6 @@ namespace ElementMarketApp.ViewModels
         public int AvailableQuantity { get; set; } = 1;
 
         /// <summary>elements to choose in a drop down</summary>
-        public List<SelectListItem> Elements { get; set; } = new();
+        public List<SelectListItem> Elements { get; set; } = [];
     }
 }

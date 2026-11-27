@@ -22,12 +22,9 @@ namespace ElementMarketApp.Services.SearchServices
         Task<Listing?> GetListingAsync(int listingId);
     }
 
-    public class ElementSearchService : ServiceBase, IElementSearchService
+    /// <summary>creates the service.</summary>
+    public class ElementSearchService(AppDbContext context) : ServiceBase(context), IElementSearchService
     {
-        /// <summary>creates the service.</summary>
-        public ElementSearchService(AppDbContext context) : base(context)
-        {
-        }
         public Task<List<Element>> GetAllAsync() => _context.Elements.OrderBy(e => e.AtomicNum).ToListAsync();
         public Task<Element?> FindByAtomicNumberAsync(int atomicNumber) => _context.Elements.FirstOrDefaultAsync(e => e.AtomicNum == atomicNumber);
         //sort decimals in memory
@@ -37,7 +34,7 @@ namespace ElementMarketApp.Services.SearchServices
                 .Include(l => l.Seller)
                 .Where(l => l.ElementId == atomicNumber && l.IsActive)
                 .ToListAsync();
-            return listings.OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate).ToList();
+            return [.. listings.OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate)];
         }
         public Task<Listing?> GetListingAsync(int listingId)
         {

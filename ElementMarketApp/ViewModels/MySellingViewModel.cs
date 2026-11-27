@@ -8,6 +8,6 @@ namespace ElementMarketApp.ViewModels
     public class MySellingViewModel
     {
         /// <summary>the seller's active listings, newest first</summary>
-        public List<Listing> Listings { get; set; } = new();
+        public List<Listing> Listings { get; set; } = [];
     }
 }

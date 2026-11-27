@@ -27,7 +27,7 @@ namespace ElementMarketApp.Services.SearchServices
     {
         public Element Element { get; set; } = null!; /// <summary>the element</summary>
         public int Required { get; set; }  /// <summary>the amount the element needs</summary>
-        public List<FormulaPick> Picks { get; set; } = new();/// <summary>listings chosen, cheapest first</summary>
+        public List<FormulaPick> Picks { get; set; } = [];/// <summary>listings chosen, cheapest first</summary>
         public int Found => Picks.Sum(p => p.Quantity); /// <summary>units covered by the picks</summary>
         public bool IsSatisfied => Found >= Required;/// <summary>true when enough units are for sale</summary>
     }
@@ -40,11 +40,18 @@ namespace ElementMarketApp.Services.SearchServices
         /// <summary>problem with the formula, if there is</summary>
         public string? Error { get; set; }
         /// <summary>one line per distinct element.</summary>
-        public List<FormulaLine> Lines { get; set; } = new();
+        public List<FormulaLine> Lines { get; set; } = [];
         /// <summary>true when every element is fully available on the marketplace</summary>
         public bool IsComplete => Error == null && Lines.Count > 0 && Lines.All(l => l.IsSatisfied);
         /// <summary>cost of all picks combined</summary>
-        public decimal TotalCost => Lines.Sum(l => l.Picks.Sum(p => p.Cost));
+        //public decimal TotalCost => Lines.Sum(l => l.Picks.Sum(p => p.Cost));
+        //public decimal TotalCost => Lines.Sum((FormulaLine l) => l.Picks.Sum((FormulaPick p) => p.Cost));
+
+        public decimal TotalCost => Lines.Sum(l =>
+        {
+            static decimal selector(FormulaPick p) => p.Cost;
+            return l.Picks.Sum(selector);
+        });
     }
 
     /// <summary>searches the market for everything a formula needs</summary>
@@ -54,14 +61,11 @@ namespace ElementMarketApp.Services.SearchServices
         Task<FormulaSearchResult> SearchAsync(string formula);
     }
 
-    public class FormulaSearchService : ServiceBase, IFormulaSearchService
+    public class FormulaSearchService(AppDbContext context, IFormulaParser parser) : ServiceBase(context), IFormulaSearchService
     {
         /// <summary>parser for formulas.</summary>
-        private readonly IFormulaParser _parser;
-        public FormulaSearchService(AppDbContext context, IFormulaParser parser) : base(context)
-        {
-            _parser = parser;
-        }
+        private readonly IFormulaParser _parser = parser;
+
         public async Task<FormulaSearchResult> SearchAsync(string formula)
         {
             var result = new FormulaSearchResult { Formula = (formula ?? string.Empty).Trim() };
@@ -77,9 +81,9 @@ namespace ElementMarketApp.Services.SearchServices
                 return result;
             }
 
-            List<string> symbols = counts.Keys.ToList();
+            List<string> symbols = [.. counts.Keys];
             List<Element> elements = await _context.Elements.Where(e => symbols.Contains(e.Symbol)).ToListAsync();
-            List<string> unknown = symbols.Except(elements.Select(e => e.Symbol)).ToList();
+            List<string> unknown = [.. symbols.Except(elements.Select(e => e.Symbol))];
             if (unknown.Count > 0)
             {
                 result.Error = "Unknown element symbol(s): " + string.Join(", ", unknown);

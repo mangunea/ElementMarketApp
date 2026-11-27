@@ -11,20 +11,14 @@ using Microsoft.AspNetCore.Mvc;
 namespace ElementMarketApp.Controllers
 {
     /// <summary>formula search (public but buying needs a login)</summary>
-    public class FormulaController : Controller
+    /// <remarks>creates the controller</remarks>
+    public class FormulaController(IFormulaSearchService formulaService, IPurchaseService purchaseService) : Controller
     {
         /// <summary>the formula buisness logic</summary>
-        private readonly IFormulaSearchService _formulaService;
+        private readonly IFormulaSearchService _formulaService = formulaService;
 
         /// <summary>buy business logic</summary>
-        private readonly IPurchaseService _purchaseService;
-
-        /// <summary>creates the controller</summary>
-        public FormulaController(IFormulaSearchService formulaService, IPurchaseService purchaseService)
-        {
-            _formulaService = formulaService;
-            _purchaseService = purchaseService;
-        }
+        private readonly IPurchaseService _purchaseService = purchaseService;
 
         /// <summary>shows the formula search page (results load through the Web API)</summary>
         public IActionResult FormulaIndex() => View();

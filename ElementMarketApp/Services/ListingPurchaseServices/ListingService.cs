@@ -8,7 +8,7 @@ using ElementMarketApp.Data;
 using ElementMarketApp.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace ElementMarketApp.Services.ListingServices
+namespace ElementMarketApp.Services.ListingPurchaseServices
 {
     /// <summary>operations for sellers.</summary>
     public interface IListingService
@@ -22,19 +22,14 @@ namespace ElementMarketApp.Services.ListingServices
 
     }
 
-    public class ListingService : ServiceBase, IListingService
+    /// <summary>creates the service.</summary>
+    public class ListingService(AppDbContext context, IPriceRange priceRangePolicy) : ServiceBase(context), IListingService
     {
         /// <summary>largest quantity allowed in one listing.</summary>
         public const int MaxQuantity = 1000000;
 
         /// <summary>rule that validates prices.</summary>
-        private readonly IPriceRange _priceRangePolicy;
-
-        /// <summary>creates the service.</summary>
-        public ListingService(AppDbContext context, IPriceRange priceRangePolicy) : base(context)
-        {
-            _priceRangePolicy = priceRangePolicy;
-        }
+        private readonly IPriceRange _priceRangePolicy = priceRangePolicy;
 
         /// <summary>create a listing that checks rules first and then finds the element if exists</summary>
         public async Task<OperationResult<Listing>> CreateListingAsync(string sellerId, int atomicNumber, decimal unitPrice, int quantity)

@@ -12,16 +12,10 @@ using Microsoft.AspNetCore.Identity;
 
 namespace ElementMarketApp.Controllers
 {
-    public class PurchaseController : Controller
+    public class PurchaseController(IPurchaseService purchaseService, UserManager<User> userManager) : Controller
     {
-        private readonly IPurchaseService _purchaseService;
-        private readonly UserManager<User> _userManager;
-
-        public PurchaseController(IPurchaseService purchaseService, UserManager<User> userManager)
-        {
-            _purchaseService = purchaseService;
-            _userManager = userManager;
-        }
+        private readonly IPurchaseService _purchaseService = purchaseService;
+        private readonly UserManager<User> _userManager = userManager;
 
         /// <summary>shows the logged in buyer every purchase they have made</summary>
         public async Task<IActionResult> PurchaseIndex()

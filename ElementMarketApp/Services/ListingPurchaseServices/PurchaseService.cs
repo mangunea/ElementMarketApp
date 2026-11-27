@@ -25,12 +25,9 @@ namespace ElementMarketApp.Services.ListingPurchaseServices
         Task<List<Purchase>> GetPurchasesForBuyerAsync(string buyerId);
     }
 
-    public class PurchaseService : ServiceBase, IPurchaseService
+    /// <summary>creates the service</summary>
+    public class PurchaseService(AppDbContext context) : ServiceBase(context), IPurchaseService
     {
-        /// <summary>creates the service</summary>
-        public PurchaseService(AppDbContext context) : base(context)
-        {
-        }
 
         /// <summary>buys one</summary>
         public async Task<OperationResult<Purchase>> BuyAsync(string buyerId, int listingId, int quantity)
@@ -49,7 +46,7 @@ namespace ElementMarketApp.Services.ListingPurchaseServices
             }
 
             Dictionary<int, int> wanted = requests.GroupBy(r => r.ListingId).ToDictionary(g => g.Key, g => g.Sum(r => r.Quantity));
-            List<int> ids = wanted.Keys.ToList();
+            List<int> ids = [.. wanted.Keys];
             List<Listing> listings = await _context.Listings.Where(l => ids.Contains(l.Id)).ToListAsync();
 
             if (listings.Count != ids.Count)

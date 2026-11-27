@@ -13,16 +13,10 @@ namespace ElementMarketApp.Controllers.Api
 {
     [ApiController]
     [Route("api/chat")]
-    public class ChatApiController : ControllerBase
+    public class ChatApiController(AppDbContext db, UserManager<User> userManager) : ControllerBase
     {
-        private readonly AppDbContext _db;
-        private readonly UserManager<User> _userManager;
-
-        public ChatApiController(AppDbContext db, UserManager<User> userManager)
-        {
-            _db = db;
-            _userManager = userManager;
-        }
+        private readonly AppDbContext _db = db;
+        private readonly UserManager<User> _userManager = userManager;
 
         /// <summary>GET /api/chat/5 — messages on a listing's thread, oldest first.</summary>
         [HttpGet("{listingId:int}")]
