@@ -1,9 +1,46 @@
 ﻿@*
 	Author: Alessandra Mangune
-	Purpose:
+	Purpose: one listing with the buy form and the chat with the seller
 *@
 @model ListingDetailsViewModel
 
 @{
-	ViewData["Title"] = "Listing"; 
+	ViewData["Title"] = "Listing";
+	var listing = Model.Listing;
+	bool available = listing.IsActive && listing.AvailableQuantity > 0;
+}
+
+<div class="row g-4">
+	<div class="col-md-6">
+		<h2>@listing.Element?.ElementName (@listing.Element?.Symbol)</h2>
+		<p>Atomic #@listing.ElementId &middot; Mass @listing.Element?.Mass</p>
+		<p>Seller: <strong>@listing.Seller?.Name</strong></p>
+		<p>Price: <strong>$@listing.PricePerUnit.ToString("0.00")</strong> per unit &middot; Available: <strong>@listing.AvailableQuantity</strong></p>
+
+		@if (!available)
+		{
+			<div class="alert alert-secondary">This listing is no longer available.</div>
+		}
+		else if (!Model.IsAuthenticated)
+		{
+			<a class="btn btn-primary" asp-controller="Account" asp-action="Login">Log in to buy</a>
+		}
+		else
+		{
+			<form asp-action="Buy" method="post" class="row g-2">
+				<input type="hidden" name="listingId" value="@listing.Id" />
+				<div class="col-auto"><input name="quantity" type="number" min="1" max="@listing.AvailableQuantity" value="1" class="form-control" /></div>
+				<div class="col-auto"><button class="btn btn-success">Buy</button></div>
+			</form>
+		}
+
+		@if (Model.IsOwner)
+		{
+			<p class="text-muted mt-3">This is your listing. Buyers' messages are in <a asp-controller="Chat" asp-action="ChatInbox">Messages</a>.</p>
+		}
+	</div>
+</div>
+
+@section Scripts {
+	<script src="~/js/chat.js"></script>
 }
