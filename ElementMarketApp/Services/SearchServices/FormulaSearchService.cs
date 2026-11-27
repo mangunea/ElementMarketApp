@@ -25,11 +25,16 @@ namespace ElementMarketApp.Services.SearchServices
     /// <summary>what is needed and found for one element of the formula.</summary>
     public class FormulaLine
     {
-        public Element Element { get; set; } = null!; /// <summary>the element</summary>
-        public int Required { get; set; }  /// <summary>the amount the element needs</summary>
-        public List<FormulaPick> Picks { get; set; } = [];/// <summary>listings chosen, cheapest first</summary>
-        public int Found => Picks.Sum(p => p.Quantity); /// <summary>units covered by the picks</summary>
-        public bool IsSatisfied => Found >= Required;/// <summary>true when enough units are for sale</summary>
+        /// <summary>the element</summary>
+        public Element Element { get; set; } = null!;
+        /// <summary>the amount the element needs</summary>
+        public int Required { get; set; }
+        /// <summary>listings chosen, cheapest first</summary>
+        public List<FormulaPick> Picks { get; set; } = new();
+        /// <summary>units covered by the picks</summary>
+        public int Found => Picks.Sum(p => p.Quantity);
+        /// <summary>true when enough units are for sale</summary>
+        public bool IsSatisfied => Found >= Required;
     }
 
     /// <summary>the full outcome of a formula search</summary>
@@ -95,11 +100,11 @@ namespace ElementMarketApp.Services.SearchServices
                 Element element = elements.First(e => e.Symbol == symbol);
                 var line = new FormulaLine { Element = element, Required = counts[symbol] };
 
-                List<Listing> listings = await _context.Listings
+                List<Listing> found = await _context.Listings
                     .Include(l => l.Seller)
                     .Where(l => l.ElementId == element.AtomicNum && l.IsActive)
-                    .OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate)
                     .ToListAsync();
+                List<Listing> listings = found.OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate).ToList();
 
                 int remaining = line.Required;
                 foreach (Listing listing in listings)
