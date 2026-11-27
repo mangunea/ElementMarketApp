@@ -33,7 +33,7 @@ namespace ElementMarketApp.Controllers
 
         /// <summary>Shows the sell form.</summary>
         [HttpGet]
-        public async Task<IActionResult> Create(int? atomicNumber)
+        public async Task<IActionResult> CreateListing(int? atomicNumber)
         {
             var model = new CreateListingViewModel { AtomicNum = atomicNumber ?? 1, Elements = await BuildElementListAsync() };
             return View(model);

@@ -2,6 +2,7 @@ using ElementMarketApp.Data;
 using ElementMarketApp.Models;
 using ElementMarketApp.Services.ListingPurchaseServices;
 using ElementMarketApp.Services.ListingServices;
+using ElementMarketApp.Services.SearchServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,7 @@ builder.Services.AddControllersWithViews(o =>
 builder.Services.AddScoped<IPriceRange, PriceRangePolicy>();
 builder.Services.AddScoped<IListingService, ListingService>();
 builder.Services.AddScoped<IPurchaseService, PurchaseService>();
+builder.Services.AddScoped<IElementSearchService, ElementSearchService>();
 
 var app = builder.Build();
 
