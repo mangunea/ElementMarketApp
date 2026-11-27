@@ -3,11 +3,9 @@
 Purpose: creates a listing and the currently selling and cancels a listing
  */
 
-using ElementMarketApp.Models;
 using ElementMarketApp.ViewModels;
 using ElementMarketApp.Services.SearchServices;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ElementMarketApp.Services.ListingPurchaseServices;
@@ -15,27 +13,34 @@ using ElementMarketApp.Services.ListingPurchaseServices;
 namespace ElementMarketApp.Controllers
 {
     /// <summary>Seller-facing pages. Requires login.</summary>
-    /// <remarks>Creates the controller.</remarks>
     [Authorize]
-    public class ListingsController(IListingService listingService, IElementSearchService searchService) : Controller
+    public class ListingController : Controller
     {
         /// <summary>Sell business logic.</summary>
-        private readonly IListingService _listingService = listingService;
+        private readonly IListingService _listingService;
 
         /// <summary>Element lookup.</summary>
-        private readonly IElementSearchService _searchService = searchService;
+        private readonly IElementSearchService _searchService;
+
+        /// <summary>creates the controller </summary>
+        public ListingController(IListingService listingService, IElementSearchService searchService)
+        {
+            _listingService = listingService;
+            _searchService = searchService;
+        }
+
 
         /// <summary>Shows the sell form.</summary>
         [HttpGet]
-        public async Task<IActionResult> CreateListing(int? atomicNumber)
+        public async Task<IActionResult> CreateListing(int? atomicNum)
         {
-            var model = new CreateListingViewModel { AtomicNum = atomicNumber ?? 1, Elements = await BuildElementListAsync() };
+            var model = new CreateListing { AtomicNum = atomicNum ?? 1, Elements = await BuildElementListAsync() };
             return View(model);
         }
 
         /// <summary>Creates the listing.</summary>
         [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CreateListingViewModel model)
+        public async Task<IActionResult> Create(CreateListing model)
         {
             if (ModelState.IsValid)
             {
@@ -49,11 +54,14 @@ namespace ElementMarketApp.Controllers
             }
 
             model.Elements = await BuildElementListAsync();
-            return View(model);
+            return View("CreateListing", model);
         }
 
         /// <summary>Shows what the user is currently selling.</summary>
-        public async Task<IActionResult> MySelling() => View(await _listingService.GetActiveListingsForSellerAsync(User.GetUserId()));
+        public async Task<IActionResult> MySelling(){
+            var listings = await _listingService.GetActiveListingsForSellerAsync(User.GetUserId());
+            return View(new MySellingViewModel { Listings = listings });
+        }
 
         /// <summary>Cancels one of the user's listings.</summary>
         [HttpPost, ValidateAntiForgeryToken]
@@ -68,9 +76,7 @@ namespace ElementMarketApp.Controllers
         private async Task<List<SelectListItem>> BuildElementListAsync()
         {
             var elements = await _searchService.GetAllAsync();
-            return [.. elements.Select(e => new SelectListItem(
-                $"{e.AtomicNum} - {e.Symbol} - {e.ElementName}",
-                e.AtomicNum.ToString()))];
+            return elements.Select(e => new SelectListItem($"{e.AtomicNum} - {e.Symbol} - {e.ElementName}", e.AtomicNum.ToString())).ToList();
         }
     }
 }

@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 namespace ElementMarketApp.ViewModels
 {
     /// <summary>the sell form</summary>
-    public class Sell
+    public class CreateListing
     {
         /// <summary>chosen element</summary>
         [Required]
