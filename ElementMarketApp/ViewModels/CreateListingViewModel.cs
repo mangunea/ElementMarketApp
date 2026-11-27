@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 namespace ElementMarketApp.ViewModels
 {
     /// <summary>the sell form</summary>
-    public class CreateListingViewModel
+    public class Sell
     {
         /// <summary>chosen element</summary>
         [Required]
@@ -20,7 +20,7 @@ namespace ElementMarketApp.ViewModels
         [Required]
         [Display(Name = "Price per unit")]
         [Range(0.01, 10000000)]
-        public int PricePerUnit { get; set; }
+        public decimal PricePerUnit { get; set; }
 
         /// <summary>how much are availablet</summary>
         [Required]
