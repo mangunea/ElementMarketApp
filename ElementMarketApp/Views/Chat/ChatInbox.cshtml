@@ -1,7 +1,33 @@
-﻿@*
+@*
 	Author: Maxime Aubin
-	Purpose:
+	Purpose: lists every conversation the signed in user has, most recent first
 *@
+@model List<ConversationViewModel>
 
 @{
+    ViewData["Title"] = "Messages";
+}
+
+<h1 class="mb-3">Messages</h1>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">You have no conversations yet. Find a listing and send the seller a message.</p>
+}
+else
+{
+    <div class="list-group">
+        @foreach (ConversationViewModel conversation in Model)
+        {
+            <a class="list-group-item list-group-item-action"
+               asp-controller="Chat" asp-action="ChatConversation" asp-route-listingId="@conversation.ListingId">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">@conversation.Listing.Element?.Symbol &mdash; @conversation.Listing.Element?.ElementName</h5>
+                    <small class="text-muted">@conversation.LastMessageAt.ToString("yyyy-MM-dd HH:mm")</small>
+                </div>
+                <p class="mb-1">@conversation.OtherUserName</p>
+                <small class="text-muted">@conversation.LastMessage</small>
+            </a>
+        }
+    </div>
 }

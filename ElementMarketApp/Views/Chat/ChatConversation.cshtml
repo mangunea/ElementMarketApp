@@ -1,7 +1,111 @@
-﻿@*
+@*
 	Author: Maxime Aubin
-	Purpose:
+	Purpose: shows the message thread on one listing and lets the signed in user send a message
 *@
+@model ChatViewModel
 
 @{
+    ViewData["Title"] = "Chat";
+}
+
+<h1 class="mb-1">@Model.Listing.Element?.Symbol &mdash; @Model.Listing.Element?.ElementName</h1>
+<p class="text-muted">
+    Listed by @Model.Listing.Seller?.Name &middot; $@Model.Listing.PricePerUnit.ToString("0.00") per unit &middot;
+    <a asp-controller="Chat" asp-action="ChatInbox">back to messages</a>
+</p>
+
+<div id="message-list" class="mb-3" style="max-height: 24rem; overflow-y: auto;">
+    @if (Model.Messages.Count == 0)
+    {
+        <p id="empty-thread" class="text-muted">No messages yet. Start the conversation!</p>
+    }
+    @foreach (ChatMessage message in Model.Messages)
+    {
+        bool own = message.BuyerId == Model.CurrentUserId;
+        <div class="d-flex mb-2 @(own ? "justify-content-end" : "justify-content-start")">
+            <div class="card" style="max-width: 70%;">
+                <div class="card-body py-2">
+                    <div class="fw-bold">@(own ? "You" : (message.Sender?.Name ?? "Unknown"))</div>
+                    <div>@message.Message</div>
+                    <small class="text-muted">@message.SentAt.ToString("yyyy-MM-dd HH:mm")</small>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (Model.IsAuthenticated)
+{
+    <form id="send-message-form" class="row g-2">
+        <div class="col">
+            <input id="message-input" name="message" class="form-control" placeholder="Type a message..." autocomplete="off" required />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+    </form>
+}
+else
+{
+    <p class="text-muted"><a asp-controller="Account" asp-action="Login">Log in</a> to send a message.</p>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            var listingId = @Model.Listing.Id;
+            var currentUserId = @Json.Serialize(Model.CurrentUserId);
+            var list = document.getElementById("message-list");
+            var form = document.getElementById("send-message-form");
+            if (!form) return;
+
+            function appendMessage(m) {
+                var empty = document.getElementById("empty-thread");
+                if (empty) empty.remove();
+                var own = m.senderId === currentUserId;
+                var row = document.createElement("div");
+                row.className = "d-flex mb-2 " + (own ? "justify-content-end" : "justify-content-start");
+                var card = document.createElement("div");
+                card.className = "card";
+                card.style.maxWidth = "70%";
+                var body = document.createElement("div");
+                body.className = "card-body py-2";
+                var who = document.createElement("div");
+                who.className = "fw-bold";
+                who.textContent = own ? "You" : (m.senderName || "Unknown");
+                var text = document.createElement("div");
+                text.textContent = m.message;
+                var time = document.createElement("small");
+                time.className = "text-muted";
+                time.textContent = new Date(m.sentAt).toLocaleString();
+                body.appendChild(who);
+                body.appendChild(text);
+                body.appendChild(time);
+                card.appendChild(body);
+                row.appendChild(card);
+                list.appendChild(row);
+                list.scrollTop = list.scrollHeight;
+            }
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                var input = document.getElementById("message-input");
+                var text = input.value.trim();
+                if (!text) return;
+                fetch("/api/chat/" + listingId, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: text })
+                }).then(function (response) {
+                    if (!response.ok) throw new Error("send failed");
+                    return response.json();
+                }).then(function (sent) {
+                    appendMessage(sent);
+                    input.value = "";
+                }).catch(function () {
+                    alert("Could not send the message.");
+                });
+            });
+        })();
+    </script>
 }
