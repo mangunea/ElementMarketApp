@@ -1,0 +1,25 @@
+﻿@*
+	Author: Alessandra Mangune
+	Purpose: search for the elements needed to build a chemical formula
+*@
+
+@{
+	ViewData["Title"] = "Formula search";
+}
+
+<h2>Search by chemical formula</h2>
+<p class="text-muted">Try H2O, NaCl, CO2 or Ca(OH)2. Symbols are case-sensitive: Co is cobalt, CO is carbon and oxygen.</p>
+<form id="formula-form" class="row g-2 col-md-6 mb-3">
+	<div class="col"><input id="formula" class="form-control" placeholder="H2O" /></div>
+	<div class="col-auto"><button class="btn btn-primary">Find elements</button></div>
+</form>
+<div id="formula-result"></div>
+<form id="buy-all-form" asp-action="Buy" method="post" class="d-none">
+	<input type="hidden" id="formula-hidden" name="formula" />
+	<button class="btn btn-success">Buy everything listed</button>
+</form>
+
+@section Scripts {
+	<script src="~/js/formula.js"></script>
+}
+
