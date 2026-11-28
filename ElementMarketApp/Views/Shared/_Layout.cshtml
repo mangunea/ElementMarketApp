@@ -4,40 +4,46 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - ElementMarketApp</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/ElementMarketApp.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    @{
+        string controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+        string Active(string name) => controller == name ? "active" : "";
+    }
+    <nav class="navbar navbar-expand-lg navbar-dark site-nav">
         <div class="container">
             <a class="navbar-brand" asp-controller="Home" asp-action="Index">Element Marketplace</a>
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" asp-controller="Market" asp-action="MarketIndex">Buy</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="ChemicalFormula" asp-action="ChemicalFormulaIndex">Formula search</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="Listing" asp-action="CreateListing">Sell</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="Listing" asp-action="MySelling">My selling</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="Purchase" asp-action="PurchaseIndex">My Purchases</a></li>
-                <li class="nav-item"><a class="nav-link" asp-controller="Chat" asp-action="ChatInbox">Messages</a></li>
-            </ul>
-            <ul class="navbar-nav">
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <li class="nav-item d-flex align-items-center text-light me-3">@User.Identity.Name</li>
-                    <li class="nav-item">
-                        <form asp-controller="Account" asp-action="Logout" method="post">
-                            <button class="btn btn-outline-light btn-sm">Log out</button>
-                        </form>
-                    </li>
-                }
-                else
-                {
-                    <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Log in</a></li>
-                    <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Register">Register</a></li>
-                }
-            </ul>
-
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="main-nav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Market" asp-action="MarketIndex">Buy</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="ChemicalFormula" asp-action="ChemicalFormulaIndex">Formula search</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Listing" asp-action="CreateListing">Sell</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Listing" asp-action="MySelling">My selling</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Purchase" asp-action="PurchaseIndex">My purchases</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Chat" asp-action="ChatInbox">Messages</a></li>
+                </ul>
+                <ul class="navbar-nav align-items-lg-center">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item"><span class="user-name">@User.Identity.Name</span></li>
+                        <li class="nav-item">
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                <button class="btn btn-outline-light btn-sm">Log out</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Log in</a></li>
+                        <li class="nav-item"><a class="btn btn-accent btn-sm" asp-controller="Account" asp-action="Register">Register</a></li>
+                    }
+                </ul>
+            </div>
         </div>
     </nav>
    
@@ -53,10 +59,8 @@
             @RenderBody()
         </main>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - ElementMarketApp
-        </div>
+    <footer class="footer">
+        <div class="container">Element Marketplace, PROG30000</div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
