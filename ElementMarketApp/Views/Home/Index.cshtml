@@ -1,16 +1,16 @@
 ﻿@*
-	Author: Alessandra Mangune
-	Purpose:
+    Author: Alessandra Mangune
+    Purpose: home page with the clickable periodic table
 *@
-
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
-
-<div class="p-5 mb-4 bg-body-tertiary rounded-3">
-    <h1 class="display-5 fw-bold">Element Marketplace</h1>
-    <p>Buy and sell any element on the periodic table!</p>
-    <a class="btn btn-primary" asp-controller="Market" asp-action="MarketIndex">Buy an element</a>
-    <a class="btn btn-outline-primary" asp-controller="Listing" asp-action="CreateListing">Sell an element</a>
-    <a class="btn btn-outline-secondary" asp-controller="ChemicalFormula" asp-action="ChemicalFormulaIndex">Search by formula</a>
-</div>
+<section class="hero">
+    <h1>Element Marketplace</h1>
+    <p>Sell an element at a price inside its allowed range, or search by atomic number or chemical formula and buy what you need.</p>
+    <div class="actions">
+        <a class="btn btn-success" asp-controller="Market" asp-action="MarketIndex">Buy an element</a>
+        <a class="btn btn-accent" asp-controller="Listing" asp-action="CreateListing">Sell an element</a>
+        <a class="btn btn-primary" asp-controller="ChemicalFormula" asp-action="ChemicalFormulaIndex">Search by formula</a>
+    </div>
+</section>
