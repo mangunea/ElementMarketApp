@@ -13,32 +13,31 @@ namespace ElementMarketApp.Controllers.Api
 {
     [ApiController]
     [Route("api/elements")]
-    public class ElementApiController(AppDbContext db) : ControllerBase
+    public class ElementApiController: ControllerBase
     {
-        private readonly AppDbContext _db = db;
+        private readonly AppDbContext _db;
+        /// <summary>creates the controller</summary>
+        public ElementApiController(AppDbContext db)
+        {
+            _db = db;
+        }
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<ActionResult<IEnumerable<Element>>> GetAll()
+        public async Task<ActionResult<IEnumerable<ElementDto>>> GetAll()
         {
-            return await _db.Elements.ToListAsync();
+            var elements = await _db.Elements.OrderBy(e => e.AtomicNum).ToListAsync();
+            return elements.Select(ElementDto.From).ToList();
         }
 
 
-        [HttpGet("{id}")]
+        [HttpGet("{id:int}")]
         [AllowAnonymous]
-        public async Task<ActionResult<Element>> Get(int id)
+        public async Task<ActionResult<ElementDto>> Get(int id)
         {
             var element = await _db.Elements.FindAsync(id);
-            return element == null ? NotFound() : element;
+            return element == null ? NotFound() : ElementDto.From(element);
         }
 
-        [HttpPost]
-        public async Task<ActionResult<Element>> Create(Element element)
-        {
-            _db.Elements.Add(element);
-            await _db.SaveChangesAsync();
-            return CreatedAtAction(nameof(Get), new { id = element.AtomicNum }, element);
-        }
     }
 }
