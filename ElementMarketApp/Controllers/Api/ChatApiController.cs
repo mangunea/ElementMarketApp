@@ -58,6 +58,8 @@ namespace ElementMarketApp.Controllers.Api
                 SentAt = DateTime.UtcNow
             };
             _db.ChatMessages.Add(message);
+            //BuyerId is the sender's id; point the Sender shadow foreign key at it so the sender's name loads
+            _db.Entry(message).Property("SenderId").CurrentValue = message.BuyerId;
             await _db.SaveChangesAsync();
 
             await _db.Entry(message).Reference(m => m.Sender).LoadAsync();

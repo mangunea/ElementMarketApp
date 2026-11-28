@@ -20,6 +20,8 @@ namespace ElementMarketApp.Services.SearchServices
         Task<List<Listing>> GetListingsForElementAsync(int atomicNumber);
         /// <summary>gets one listing with its element and seller</summary>
         Task<Listing?> GetListingAsync(int listingId);
+        /// <summary>gets the chat messages on a listing's thread with the seller, oldest first</summary>
+        Task<List<ChatMessage>> GetMessagesForListingAsync(int listingId);
     }
 
     /// <summary>creates the service.</summary>
@@ -42,6 +44,14 @@ namespace ElementMarketApp.Services.SearchServices
                 .Include(l => l.Element)
                 .Include(l => l.Seller)
                 .FirstOrDefaultAsync(l => l.Id == listingId);
+        }
+        public Task<List<ChatMessage>> GetMessagesForListingAsync(int listingId)
+        {
+            return _context.ChatMessages
+                .Include(m => m.Sender)
+                .Where(m => m.ListingId == listingId)
+                .OrderBy(m => m.SentAt)
+                .ToListAsync();
         }
     }
 }

@@ -51,7 +51,9 @@ namespace ElementMarketApp.Controllers
             {
                 string userId = User.GetUserId();
                 model.IsOwner = listing.SellerId == userId;
+                model.CurrentUserId = userId;
             }
+            model.Messages = await _searchService.GetMessagesForListingAsync(id);
             return View(model);
         }
 

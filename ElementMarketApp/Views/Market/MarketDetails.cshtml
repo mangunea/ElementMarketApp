@@ -39,8 +39,49 @@
 			<p class="text-muted mt-3">This is your listing. Buyers' messages are in <a asp-controller="Chat" asp-action="ChatInbox">Messages</a>.</p>
 		}
 	</div>
+	<div class="col-md-6">
+		<h4 class="mb-1">Message the seller</h4>
+		<p class="text-muted">Chat with @listing.Seller?.Name about this listing.</p>
+
+		<div id="message-list" class="mb-3" style="max-height: 24rem; overflow-y: auto;"
+			 data-listing-id="@listing.Id" data-current-user-id="@Model.CurrentUserId">
+			@if (Model.Messages.Count == 0)
+			{
+				<p id="empty-thread" class="text-muted">No messages yet. Start the conversation!</p>
+			}
+			@foreach (ChatMessage message in Model.Messages)
+			{
+				bool own = message.BuyerId == Model.CurrentUserId;
+				<div class="d-flex mb-2 @(own ? "justify-content-end" : "justify-content-start")">
+					<div class="card" style="max-width: 70%;">
+						<div class="card-body py-2">
+							<div class="fw-bold">@(own ? "You" : (message.Sender?.Name ?? "Unknown"))</div>
+							<div>@message.Message</div>
+							<small class="text-muted">@message.SentAt.ToString("yyyy-MM-dd HH:mm")</small>
+						</div>
+					</div>
+				</div>
+			}
+		</div>
+
+		@if (!Model.IsAuthenticated)
+		{
+			<p class="text-muted"><a asp-controller="Account" asp-action="Login">Log in</a> to message the seller.</p>
+		}
+		else if (!Model.IsOwner)
+		{
+			<form id="send-message-form" class="row g-2">
+				<div class="col">
+					<input id="message-input" name="message" class="form-control" placeholder="Type a message..." autocomplete="off" required />
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-primary">Send</button>
+				</div>
+			</form>
+		}
+	</div>
 </div>
 
 @section Scripts {
-	<script src="~/js/chat.js"></script>
+	<script src="~/js/chat.js" asp-append-version="true"></script>
 }
