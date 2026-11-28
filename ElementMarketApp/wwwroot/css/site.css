@@ -27,6 +27,7 @@ body {
     flex-direction: column;
     min-height: 100vh;
     line-height: 1.55;
+    overflow-x: hidden;
 }
 
 main {
@@ -49,7 +50,6 @@ h2 {
 /* top bar and footer */
 .site-nav {
     background: var(--navy);
-    border-bottom: 4px solid var(--coral);
 }
 
     .site-nav .navbar-brand {
@@ -140,6 +140,21 @@ h2 {
 .form-label {
     font-weight: 600;
 }
+
+.form-check-input {
+    border: 2px solid var(--navy);
+    background-color: #fff;
+}
+
+    .form-check-input:checked {
+        background-color: var(--navy);
+        border-color: var(--navy);
+    }
+
+    .form-check-input:focus {
+        border-color: var(--navy);
+        box-shadow: 0 0 0 0.2rem rgba(50, 67, 118, 0.25);
+    }
 
 /* tables sit on white */
 .table {
@@ -278,4 +293,12 @@ h2 {
     width: 100%;
     max-width: 65rem;
     height: auto;
+}
+
+@media (min-width: 992px) {
+    .pt-bleed {
+        max-width: none;
+        width: calc(100% + (100vw - 100%) / 2);
+        margin-right: calc((100vw - 100%) / -2);
+    }
 }
