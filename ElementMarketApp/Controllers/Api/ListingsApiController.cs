@@ -36,12 +36,8 @@ namespace ElementMarketApp.Controllers.Api
                 query = query.Where(l => l.ElementId == elementId.Value);
             }
 
-            List<Listing> listings = await query
-                .OrderBy(l => l.PricePerUnit)
-                .ThenBy(l => l.ListingDate)
-                .ToListAsync();
-
-            return listings.Select(ListingDto.From).ToList();
+            List<Listing> listings = await query.ToListAsync();
+            return listings.OrderBy(l => l.PricePerUnit).ThenBy(l => l.ListingDate).Select(ListingDto.From).ToList();
         }
 
         /// <summary>GET /api/listings/5 — one listing with its element and seller.</summary>
