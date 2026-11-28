@@ -15,7 +15,7 @@ namespace ElementMarketApp.Services.SearchServices
     public class FormulaParser : IFormulaParser
     {
         /// <summary>largest count allowed for any single element</summary>
-        private const int _maxCount = 100_000;
+        private const int _maxCount = 1_000_000;
         public IReadOnlyDictionary<string, int> Parse(string formula)
         {
             if (string.IsNullOrWhiteSpace(formula))
