@@ -18,6 +18,8 @@
 
 <div id="elementpreview" class="text-muted mb-3"></div>
 
+<div id="element-preview" class="text-muted mb-4" style="min-height:1.5rem"></div>
+
 @if (Model.AtomicNum.HasValue && Model.Element == null)
 {
 	<div class="alert alert-warning">No element has atomic number @Model.AtomicNum.</div>
@@ -51,6 +53,8 @@ else if (Model.Element != null)
 		</table>
 	}
 }
+
 @section Scripts {
 	<script src="~/js/search.js"></script>
 }
+<img class="pt-img mb-4" src="~/images/periodictable.svg" alt="Periodic table" />
