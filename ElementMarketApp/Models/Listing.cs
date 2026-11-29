@@ -1,10 +1,10 @@
 ﻿/*
- Author: Maxime Aubin
-Purpose: 
+Author: Maxime Aubin
+Purpose: the model for when making a listing it defines what it should have and what it can do (remove)
  */
 
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations.Schema; 
 
 namespace ElementMarketApp.Models
 {

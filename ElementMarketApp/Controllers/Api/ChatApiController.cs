@@ -11,14 +11,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ElementMarketApp.Controllers.Api
 {
+    /// <summary>REST API for reading and sending the messages of a listing's chat thread</summary>
+    /// <param name="db">database context used to read listings and save chat messages</param>
+    /// <param name="userManager">identity service used to find the signed in user</param>
     [ApiController]
     [Route("api/chat")]
     public class ChatApiController(AppDbContext db, UserManager<User> userManager) : ControllerBase
     {
+        /// <summary>database context used to read listings and save chat messages</summary>
         private readonly AppDbContext _db = db;
+        /// <summary>identity service used to find the signed in user</summary>
         private readonly UserManager<User> _userManager = userManager;
 
-        /// <summary>GET /api/chat/5 — messages on a listing's thread, oldest first.</summary>
+        /// <summary>GET /api/chat/5: messages on a listing's thread, oldest first</summary>
+        /// <param name="listingId">id of the listing whose thread is wanted</param>
+        /// <returns>the messages of the thread, or NotFound if the listing does not exist</returns>
         [HttpGet("{listingId:int}")]
         public async Task<ActionResult<IEnumerable<ChatMessageDto>>> GetThread(int listingId)
         {
@@ -36,7 +43,10 @@ namespace ElementMarketApp.Controllers.Api
             return messages.Select(ChatMessageDto.From).ToList();
         }
 
-        /// <summary>POST /api/chat/5 — send a message on a listing's thread. Body: { "message": "Is this still available?" }</summary>
+        /// <summary>POST /api/chat/5: send a message on a listing's thread, body: { "message": "Is this still available?" }</summary>
+        /// <param name="listingId">id of the listing whose thread the message is added to</param>
+        /// <param name="request">the body of the request, holding the text of the message</param>
+        /// <returns>the saved message, BadRequest if the text is empty, or NotFound if the listing does not exist</returns>
         [HttpPost("{listingId:int}")]
         public async Task<ActionResult<ChatMessageDto>> Send(int listingId, SendMessageRequest request)
         {

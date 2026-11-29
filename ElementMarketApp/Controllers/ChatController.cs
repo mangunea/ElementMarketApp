@@ -12,16 +12,28 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ElementMarketApp.Controllers
 {
+    /// <summary>
+    /// the chat pages (the inbox of convos abd the message thread of one listing)
+    /// </summary>
+    /// <param name="db">database context used to read listings and chat messages</param>
+    /// <param name="userManager">identity used to find the signed in user</param>
     public class ChatController(AppDbContext db, UserManager<User> userManager) : Controller
     {
-
+        /// <summary>database context used to read listings and chat messages.</summary>
         private readonly AppDbContext _db = db;
+        /// <summary>identity used to find the signed in user.</summary>
         private readonly UserManager<User> _userManager = userManager;
 
-        /// <summary>entry point of the chat feature, goes straight to the inbox</summary>
+        /// <summary>
+        /// entry of the chat feature and goes straight to the inobxo
+        /// </summary>
+        /// <returns>redirect to chatinbox</returns>
         public IActionResult ChatIndex() => RedirectToAction(nameof(ChatInbox));
 
-        /// <summary>lists every conversation the signed in user is part of, most recent first</summary>
+        /// <summary>
+        /// lists every convo the signed in user is a part of (most recent first)
+        /// </summary>
+        /// <returns>the chatbox view with a list of conversations</returns>
         public async Task<IActionResult> ChatInbox()
         {
 
@@ -55,7 +67,11 @@ namespace ElementMarketApp.Controllers
             return View(conversations);
         }
 
-        /// <summary>shows the message thread on one listing, oldest first</summary>
+        /// <summary>
+        /// shows the message thread on one listing
+        /// </summary>
+        /// <param name="listingId">id of the listing the convo is about</param>
+        /// <returns>chatcoversation view</returns>
         public async Task<IActionResult> ChatConversation(int listingId)
         {
 

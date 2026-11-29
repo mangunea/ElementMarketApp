@@ -12,17 +12,23 @@ using ElementMarketApp.Services.ListingPurchaseServices;
 
 namespace ElementMarketApp.Controllers
 {
-    /// <summary>Seller-facing pages. Requires login.</summary>
+    /// <summary>
+    /// the sell form, list of what they are sellings, and cencelling a listing (needs to login)
+    /// </summary>
     [Authorize]
     public class ListingController : Controller
     {
-        /// <summary>Sell business logic.</summary>
+        /// <summary>sell business logic</summary>
         private readonly IListingService _listingService;
 
-        /// <summary>Element lookup.</summary>
+        /// <summary>element lookup dropdown</summary>
         private readonly IElementSearchService _searchService;
 
-        /// <summary>creates the controller </summary>
+        /// <summary>
+        /// creates the controller
+        /// </summary>
+        /// <param name="listingService">logic for creating, listing and cancelling</param>
+        /// <param name="searchService">logic to look for the elements for the dropdown</param>
         public ListingController(IListingService listingService, IElementSearchService searchService)
         {
             _listingService = listingService;
@@ -30,7 +36,11 @@ namespace ElementMarketApp.Controllers
         }
 
 
-        /// <summary>Shows the sell form.</summary>
+        /// <summary>
+        /// shows the sell form with the element dropdown
+        /// </summary>
+        /// <param name="atomicNum">atomic number</param>
+        /// <returns>the createlisting view</returns>
         [HttpGet]
         public async Task<IActionResult> CreateListing(int? atomicNum)
         {
@@ -38,7 +48,11 @@ namespace ElementMarketApp.Controllers
             return View(model);
         }
 
-        /// <summary>Creates the listing.</summary>
+        /// <summary>
+        /// creates the listing from the submmited form.
+        /// </summary>
+        /// <param name="model">the sell form data</param>
+        /// <returns>redirect to the currently selling page on sucess</returns>
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateListing model)
         {
@@ -57,13 +71,20 @@ namespace ElementMarketApp.Controllers
             return View("CreateListing", model);
         }
 
-        /// <summary>Shows what the user is currently selling.</summary>
+        /// <summary>
+        /// shows what the user is currently selling. Sold-out listings are not shown
+        /// </summary>
+        /// <returns>MySelling view with the user's active listings</returns>
         public async Task<IActionResult> MySelling(){
             var listings = await _listingService.GetActiveListingsForSellerAsync(User.GetUserId());
             return View(new MySellingViewModel { Listings = listings });
         }
 
-        /// <summary>Cancels one of the user's listings.</summary>
+        /// <summary>
+        /// cancels one of the user's listings
+        /// </summary>
+        /// <param name="id">Id of the listing to cancel</param>
+        /// <returns>redirect to the currently selling page with a success or error message</returns>
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Cancel(int id)
         {
@@ -72,7 +93,10 @@ namespace ElementMarketApp.Controllers
             return RedirectToAction(nameof(MySelling));
         }
 
-        /// <summary>Builds the element dropdown.</summary>
+        /// <summary>
+        /// builds the element dropdown
+        /// </summary>
+        /// <returns>the list of dropdown items</returns>
         private async Task<List<SelectListItem>> BuildElementListAsync()
         {
             var elements = await _searchService.GetAllAsync();
