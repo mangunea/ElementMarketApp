@@ -12,20 +12,30 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace ElementMarketApp.Data
 {
+    /// <summary>sets up the database when the application starts: migrations, the elements from the JSON file, and demo data</summary>
     public static class DbInitializer
     {
+        /// <summary>atomic number of the last element that has really been observed, anything higher is skipped</summary>
         private const int _lastKnownElement = 118;
+        /// <summary>property names that can hold the atomic number in the JSON file</summary>
         private static readonly string[] _numberNames = ["atomicNumber", "atomic_number", "number"];
+        /// <summary>property names that can hold the symbol in the JSON file</summary>
         private static readonly string[] _symbolNames = ["symbol"];
+        /// <summary>property names that can hold the element name in the JSON file</summary>
         private static readonly string[] _nameNames = ["name"];
+        /// <summary>property names that can hold the atomic mass in the JSON file</summary>
         private static readonly string[] _massNames = ["atomicMass", "atomic_mass", "mass", "atomicWeight", "atomic_weight"];
 
         //demo accounts so every page has content when signed in
+        /// <summary>email of the demo seller account</summary>
         private const string _sellerEmail = "seller@demo.com";
+        /// <summary>email of the demo buyer account</summary>
         private const string _buyerEmail = "buyer@demo.com";
+        /// <summary>password of both demo accounts</summary>
         private const string _demoPassword = "password123";
 
-        //applies the migrations and seeds the element table plus demo marketplace data
+        /// <summary>applies the migrations and seeds the element table plus demo marketplace data</summary>
+        /// <param name="services">service provider used to get the database context and the user manager</param>
         public static void Initialize(IServiceProvider services)
         {
             var context = services.GetRequiredService<AppDbContext>();
@@ -34,7 +44,8 @@ namespace ElementMarketApp.Data
             SeedDemoDataAsync(services).GetAwaiter().GetResult();
         }
 
-        //adds the periodic table when the element table is empty
+        /// <summary>adds the periodic table when the element table is empty</summary>
+        /// <param name="context">database context used to save the elements</param>
         private static void SeedElements(AppDbContext context)
         {
             if (context.Elements.Any())
@@ -48,7 +59,8 @@ namespace ElementMarketApp.Data
             context.SaveChanges();
         }
 
-        //creates demo users, listings, purchases and chat messages so each view has content
+        /// <summary>creates demo users, listings, purchases and chat messages so each view has content</summary>
+        /// <param name="services">service provider used to get the database context and the user manager</param>
         private static async Task SeedDemoDataAsync(IServiceProvider services)
         {
             var context = services.GetRequiredService<AppDbContext>();
@@ -64,7 +76,11 @@ namespace ElementMarketApp.Data
             await SeedChatAsync(context, seller, buyer);
         }
 
-        //creates a demo account with a known password
+        /// <summary>creates a demo account with a known password</summary>
+        /// <param name="userManager">identity service used to create the user</param>
+        /// <param name="email">email and user name of the new account</param>
+        /// <param name="name">display name of the new account</param>
+        /// <returns>the new user, an exception is thrown if the account could not be created</returns>
         private static async Task<User> CreateDemoUserAsync(UserManager<User> userManager, string email, string name)
         {
             var user = new User { UserName = email, Email = email, Name = name };
@@ -76,7 +92,10 @@ namespace ElementMarketApp.Data
             return user;
         }
 
-        //one active listing per element so every element shows up in the market and formula searches
+        /// <summary>one active listing per element so every element shows up in the market and formula searches</summary>
+        /// <param name="context">database context used to read the elements and save the listings</param>
+        /// <param name="seller">demo seller, owns the listings of the even numbered elements</param>
+        /// <param name="buyer">demo buyer, owns the listings of the odd numbered elements</param>
         private static async Task SeedListingsAsync(AppDbContext context, User seller, User buyer)
         {
             List<Element> elements = await context.Elements.OrderBy(e => e.AtomicNum).ToListAsync();
@@ -110,7 +129,10 @@ namespace ElementMarketApp.Data
             }
         }
 
-        //a few purchases so the buyer's purchase history page has content
+        /// <summary>a few purchases so the buyer's purchase history page has content</summary>
+        /// <param name="context">database context used to read the listings and save the purchases</param>
+        /// <param name="seller">demo seller, the listings are bought from this user</param>
+        /// <param name="buyer">demo buyer, makes the purchases</param>
         private static async Task SeedPurchasesAsync(AppDbContext context, User seller, User buyer)
         {
             if (await context.Purchases.AnyAsync(p => p.BuyerId == buyer.Id))
@@ -149,7 +171,10 @@ namespace ElementMarketApp.Data
             await context.SaveChangesAsync();
         }
 
-        //a short conversation on a few of the seller's listings so the messages pages have content
+        /// <summary>a short conversation on a few of the seller's listings so the messages pages have content</summary>
+        /// <param name="context">database context used to read the listings and save the messages</param>
+        /// <param name="seller">demo seller, answers the buyer's question</param>
+        /// <param name="buyer">demo buyer, asks if the listing is still available</param>
         private static async Task SeedChatAsync(AppDbContext context, User seller, User buyer)
         {
             if (await context.ChatMessages.AnyAsync(m => m.BuyerId == buyer.Id || m.BuyerId == seller.Id))
@@ -192,7 +217,9 @@ namespace ElementMarketApp.Data
             await context.SaveChangesAsync();
         }
 
-        //reads the elements from the JSON file
+        /// <summary>reads the elements from the JSON file</summary>
+        /// <param name="path">full path of the JSON file</param>
+        /// <returns>the elements found, the ones missing the essentials or beyond element 118 are skipped</returns>
         private static List<Element> LoadFromJson(string path)
         {
             if (!File.Exists(path))
@@ -223,7 +250,9 @@ namespace ElementMarketApp.Data
             return result;
         }
 
-        //finds the element objects
+        /// <summary>finds the element objects, whether the file is a list, an object holding a list, or an object of objects</summary>
+        /// <param name="root">the top level value of the JSON file</param>
+        /// <returns>the JSON objects that describe one element each</returns>
         private static IEnumerable<JsonElement> FindElementObjects(JsonElement root)
         {
             if (root.ValueKind == JsonValueKind.Array)
@@ -242,7 +271,10 @@ namespace ElementMarketApp.Data
             return root.EnumerateObject().Select(p => p.Value).Where(v => v.ValueKind == JsonValueKind.Object);
         }
 
-        //finds the proprty ignoring case
+        /// <summary>finds the property ignoring case</summary>
+        /// <param name="item">the JSON object to look in</param>
+        /// <param name="names">the property names that are accepted</param>
+        /// <returns>the value of the first matching property, or null if none matches</returns>
         private static JsonElement? Find(JsonElement item, string[] names)
         {
             foreach (JsonProperty property in item.EnumerateObject())
@@ -255,15 +287,21 @@ namespace ElementMarketApp.Data
             return null;
         }
 
-        //reads text value
+        /// <summary>reads a text value</summary>
+        /// <param name="item">the JSON object to look in</param>
+        /// <param name="names">the property names that are accepted</param>
+        /// <returns>the text, or null if the property is missing or is not text</returns>
         private static string? ReadString(JsonElement item, string[] names)
         {
             JsonElement? value = Find(item, names);
             return value?.ValueKind == JsonValueKind.String ? value.Value.GetString() : null;
         }
 
-        
-        //reads a number that can be store as a text
+
+        /// <summary>reads a number that can be stored as a text, anything after a bracket is ignored, for example 1.008(7)</summary>
+        /// <param name="item">the JSON object to look in</param>
+        /// <param name="names">the property names that are accepted</param>
+        /// <returns>the number, or null if the property is missing or cannot be read as a number</returns>
         private static decimal? ReadNumber(JsonElement item, string[] names)
         {
             JsonElement? value = Find(item, names);
@@ -287,7 +325,12 @@ namespace ElementMarketApp.Data
         }
 
 
-        //makes an element with a price range of whole numbers
+        /// <summary>makes an element with a price range of whole numbers</summary>
+        /// <param name="atomicNumber">atomic number of the element</param>
+        /// <param name="symbol">chemical symbol of the element</param>
+        /// <param name="name">name of the element</param>
+        /// <param name="mass">atomic mass of the element</param>
+        /// <returns>the element, with a minimum price that grows with the atomic number and a maximum of 25 times the minimum</returns>
         private static Element Build(int atomicNumber, string symbol, string name, decimal mass)
         {
             // heavier elements cost more.
