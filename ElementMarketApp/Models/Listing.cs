@@ -8,6 +8,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ElementMarketApp.Models
 {
+    /// <summary>an offer to sell some units of one element at a price</summary>
     public class Listing
     {
         /// <summary>[rimary key</summary>
@@ -31,7 +32,9 @@ namespace ElementMarketApp.Models
         /// <summary>false if sold out</summary>
         public bool IsActive { get; set; } = true;
 
-        /// <summary>removes if sold and deactivates the listing when empty</summary>
+        /// <summary>removes the units that were sold and deactivates the listing when none are left</summary>
+        /// <param name="amount">number of units sold, it must be above zero and no more than the quantity available</param>
+        /// <exception cref="ArgumentOutOfRangeException">thrown when the amount is zero, negative, or more than is available</exception>
         public void Remove(int amount)
         {
             if (amount <= 0 || amount > AvailableQuantity)

@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ElementMarketApp.Models
 {
+    /// <summary>one purchase made by a buyer from a seller</summary>
     public class Purchase
     {
         /// <summary>primary key</summary>
