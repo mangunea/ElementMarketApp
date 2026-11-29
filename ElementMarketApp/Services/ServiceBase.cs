@@ -1,6 +1,6 @@
 ﻿/*
  Author: Alessandra Mangune
-Purpose: 
+Purpose: the base class of the services, it holds the database context they all use
  */
 
 using ElementMarketApp.Data;
@@ -8,7 +8,7 @@ using ElementMarketApp.Data;
 namespace ElementMarketApp.Services
 {
     /// <summary>base class that holds the database context</summary>
-    /// <remarks>stores the context</remarks>
+    /// <param name="context">database context shared by the services that inherit from this class</param>
     public abstract class ServiceBase(AppDbContext context)
     {
         /// <summary>database context shared by derived services</summary>

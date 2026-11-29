@@ -63,14 +63,22 @@ namespace ElementMarketApp.Services.SearchServices
     public interface IFormulaSearchService
     {
         /// <summary>parses the formula and picks the cheapest listings</summary>
+        /// <param name="formula">the chemical formula to search for, for example H2O</param>
+        /// <returns>the result with one line for each element, or an error message if the formula is not valid</returns>
         Task<FormulaSearchResult> SearchAsync(string formula);
     }
 
+    /// <summary>searches the market for everything a formula needs, it takes units from the cheapest listings first</summary>
+    /// <param name="context">database context used to read elements and listings</param>
+    /// <param name="parser">parser that reads the formula</param>
     public class FormulaSearchService(AppDbContext context, IFormulaParser parser) : ServiceBase(context), IFormulaSearchService
     {
         /// <summary>parser for formulas.</summary>
         private readonly IFormulaParser _parser = parser;
 
+        /// <summary>parses the formula and picks the cheapest listings, the listings are sorted in memory because SQLite cannot sort decimals</summary>
+        /// <param name="formula">the chemical formula to search for, for example H2O</param>
+        /// <returns>the result with one line for each element, or an error message if the formula is not valid or has an unknown symbol</returns>
         public async Task<FormulaSearchResult> SearchAsync(string formula)
         {
             var result = new FormulaSearchResult { Formula = (formula ?? string.Empty).Trim() };
