@@ -1,6 +1,6 @@
 ﻿/*
 Author: Maxime Aubin
-Purpose: 
+Purpose: view model for one entry of the chat inbox, a summary of a conversation about a listing
  */
 
 using ElementMarketApp.Models;

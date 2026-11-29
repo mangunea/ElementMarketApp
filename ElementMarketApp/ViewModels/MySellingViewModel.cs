@@ -1,4 +1,7 @@
-//author: Maxime Aubin
+/*
+ Author: Maxime Aubin
+Purpose: view model for the My selling page, it holds the seller's active listings
+ */
 
 using ElementMarketApp.Models;
 

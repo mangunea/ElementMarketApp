@@ -1,7 +1,7 @@
-//
-// Author Maxime Aubin
-//
-//
+/*
+ Author: Maxime Aubin
+Purpose: view model for the My purchases page, it holds the buyer's purchases
+ */
 
 using ElementMarketApp.Models;
 
