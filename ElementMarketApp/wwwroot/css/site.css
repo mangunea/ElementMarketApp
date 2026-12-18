@@ -295,6 +295,112 @@ h2 {
     height: auto;
 }
 
+/* periodic table on the home page */
+.hero {
+    max-width: 40rem;
+    margin-bottom: 2rem;
+}
+
+    .hero h1 {
+        font-size: clamp(2.1rem, 5vw, 3.2rem);
+        margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+    }
+
+    .hero .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+    }
+
+.pt-wrap {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.ptable {
+    display: grid;
+    gap: 3px;
+    min-width: 44rem;
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    grid-template-rows: repeat(7, auto) 0.75rem repeat(2, auto);
+}
+
+.pt-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border: 1px solid var(--navy);
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--navy);
+}
+
+    .pt-cell small {
+        position: absolute;
+        top: 2px;
+        left: 4px;
+        font-size: 0.6rem;
+        font-weight: 600;
+    }
+
+    .pt-cell:hover {
+        outline: 3px solid var(--navy);
+        outline-offset: 1px;
+        z-index: 1;
+        color: var(--navy);
+    }
+
+.pt-s {
+    background: var(--orange);
+}
+
+.pt-p {
+    background: #fff;
+}
+
+.pt-d {
+    background: var(--blue);
+    color: #fff;
+}
+
+    .pt-d:hover {
+        color: #fff;
+    }
+
+.pt-f {
+    background: var(--coral);
+    color: #1E2749;
+}
+
+.pt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+    .pt-legend span::before {
+        content: "";
+        display: inline-block;
+        width: 0.9rem;
+        height: 0.9rem;
+        margin-right: 0.4rem;
+        vertical-align: -0.15rem;
+        border: 1px solid var(--navy);
+        border-radius: 2px;
+        background: var(--swatch);
+    }
+
 @media (min-width: 992px) {
     .pt-bleed {
         max-width: none;
