@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Element Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="auth">
+    <a class="auth-brand" asp-controller="Home" asp-action="Index">Element Marketplace</a>
+
+    <svg class="auth-sparkle s1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C53 32 68 47 98 50C68 53 53 68 50 98C47 68 32 53 2 50C32 47 47 32 50 2Z" /></svg>
+    <svg class="auth-sparkle s2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C53 32 68 47 98 50C68 53 53 68 50 98C47 68 32 53 2 50C32 47 47 32 50 2Z" /></svg>
+    <svg class="auth-sparkle s3" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2C53 32 68 47 98 50C68 53 53 68 50 98C47 68 32 53 2 50C32 47 47 32 50 2Z" /></svg>
+
+    <div class="auth-hill"></div>
+    <div class="auth-tile t1" aria-hidden="true"><small>79</small><b>Au</b></div>
+    <div class="auth-tile t2" aria-hidden="true"><small>26</small><b>Fe</b></div>
+    <div class="auth-tile t3" aria-hidden="true"><small>8</small><b>O</b></div>
+    <div class="auth-tile t4" aria-hidden="true"><small>2</small><b>He</b></div>
+
+    @RenderBody()
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
