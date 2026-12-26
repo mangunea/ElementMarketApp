@@ -86,14 +86,3 @@ dotnet test
 ### Reset the database
 
 Delete the `.db` file (the name is in `appsettings.json`) and run the app again. It will be recreated and re-seeded.
-
-## Running under IIS
-
-1. Install the **.NET 10 Hosting Bundle** on the server and restart IIS.
-2. Publish the app:
-   ```bash
-   dotnet publish <WebProjectName> -c Release -o ./publish
-   ```
-3. Create an IIS site that points at the `publish` folder, with the application pool's **.NET CLR version** set to *No Managed Code*.
-4. Give the application pool identity **modify** permission on the folder that holds the SQLite file. SQLite needs to write there.
-5. Browse to the site and log in with a demo account.
