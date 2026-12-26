@@ -23,7 +23,7 @@ A web app where users sell and buy periodic-table elements.
 | Front end | Razor views, Bootstrap 5.3, jQuery |
 | API | ASP.NET Core Web API (JSON) |
 | Data access | Entity Framework Core (code first, migrations) |
-| Database | SQLite (see note below) |
+| Database | SQLite |
 | Authentication | ASP.NET Core Identity |
 | Tests | NUnit with the EF Core in-memory provider |
 | Design | UML in Visual Paradigm |
