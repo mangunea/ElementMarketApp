@@ -60,10 +60,10 @@ Services return an `OperationResult` so controllers can show success or error me
 ### Run locally
 
 ```bash
-git clone <repo-url>
-cd <repo-folder>
+git clone https://github.com/mangunea/ElementMarketApp
+cd .\ElementMarketApp\
 dotnet restore
-dotnet run --project <WebProjectName>
+dotnet run --project ElementMarketApp
 ```
 
 On first start the app applies migrations (`Database.Migrate()`) and seeds the element table and some demo data. No manual database step is needed.
